@@ -35,7 +35,7 @@ Alternatively, you can use [Maven](http://maven.apache.org/guides/introduction/i
 mvn verify
 ```
 
-This compiles the SDK, runs the unit tests, packages the jar, sources, Javadoc and the distribution zip, and fails if the public API is incompatible with the release named by `api.baseline.version` in `pom.xml`. Integration tests (`*IT`) need a live VersionOne instance: the current suite reads it from `EnvFile.properties`, the legacy suite from `src/main/resources/com/versionone/apiclient/APIConfiguration.properties`. Pass `-DskipITs` to leave them out.
+This compiles the SDK, runs the unit tests, packages the jar, sources, Javadoc and the distribution zip, and fails if the public API is incompatible with the release named by `api.baseline.version` in `pom.xml`. Integration tests (`*IT`) need a live VersionOne instance. The current suite takes it from the environment variables `V1_INSTANCE_URL` (or `V1_URL`) and `V1_ACCESS_TOKEN`, plus `V1_USERNAME` and `V1_PASSWORD` for the username/password test; with no URL in the environment it reads the same names from `EnvFile.properties`. Run it alone with `mvn verify -Dit.test=APIClientIntegrationTestSuiteIT`. The legacy suite reads `src/main/resources/com/versionone/apiclient/APIConfiguration.properties`. Pass `-DskipITs` to leave them out.
 
 ## Viewing the Documentation
 Documentation for the Java SDK comes in two forms:

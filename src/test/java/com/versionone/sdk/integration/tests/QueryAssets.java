@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Calendar;
 import java.util.Date;
@@ -432,8 +433,12 @@ public class QueryAssets {
 		assertNotNull(Thread.currentThread().getContextClassLoader().getResource(file), "Test file missing");
 		String mimeType = MimeType.resolve(file);
 
-		IAttachments attachments = new Attachments(V1Connector.withInstanceUrl(_instanceUrl).withUserAgentHeader(".NET_SDK_Integration_Test", "1.0")
-				.withAccessToken(_accessToken).useEndpoint("attachment.img/").build());
+		// The fluent API offers useEndpoint and withHttpClient as alternatives; the builder object
+		// implements both steps, so the cast lets this test set an endpoint and the proxy-aware client.
+		V1Connector.IsetProxyOrConnector withEndpoint = V1Connector.withInstanceUrl(_instanceUrl).withUserAgentHeader(".NET_SDK_Integration_Test", "1.0")
+				.withAccessToken(_accessToken).useEndpoint("attachment.img/");
+		IAttachments attachments = new Attachments(((V1Connector.IsetEndpoint) withEndpoint)
+				.withHttpClient(APIClientIntegrationTestSuiteIT.httpClient()).build());
 
 		IAssetType storyType = _services.getMeta().getAssetType("Story");
 		Asset newStory = _services.createNew(storyType, _projectId);
@@ -458,17 +463,13 @@ public class QueryAssets {
 		_services.save(newAttachment);
 		String key = newAttachment.getOid().getKey().toString();
 
-		FileInputStream inStream = new FileInputStream(Thread.currentThread().getContextClassLoader().getResource(file).getPath());
-		OutputStream output = attachments.getWriter(key, mimeType);
-		byte[] buffer = new byte[inStream.available() + 1];
-		while (true) {
-			int read = inStream.read(buffer, 0, buffer.length);
-			if (read <= 0)
-				break;
-			output.write(buffer, 0, read);
+		// Read the fixture as a stream: failsafe puts the packaged jar on the classpath, where it is not a file.
+		try (InputStream inStream = Thread.currentThread().getContextClassLoader().getResourceAsStream(file)) {
+			assertNotNull(inStream, "test resource " + file);
+			OutputStream output = attachments.getWriter(key, mimeType);
+			inStream.transferTo(output);
 		}
 		attachments.setWriter(key);
-		inStream.close();
 
 		Query query = new Query(attachmentType);
 		query.getSelection().add(attachmentContent);

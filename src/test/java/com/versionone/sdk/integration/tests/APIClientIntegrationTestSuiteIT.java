@@ -4,6 +4,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.Properties;
 
+import org.apache.http.impl.client.HttpClientBuilder;
 import org.junit.platform.suite.api.AfterSuite;
 import org.junit.platform.suite.api.BeforeSuite;
 import org.junit.platform.suite.api.SelectClasses;
@@ -48,24 +49,27 @@ public class APIClientIntegrationTestSuiteIT {
 		
 		System.out.println("\n*** Beginning Integration Test Run ***\n");
 		
-		//Read the instance URL from the properties file in current directory.
-		Properties properties = null;
-		try (FileReader reader = new FileReader("EnvFile.properties")) {
-			properties = new Properties();
-			properties.load(reader);
-			_instanceUrl = properties.getProperty("V1_INSTANCE_URL");
-			_username = properties.getProperty("V1_USERNAME");
-			_password = properties.getProperty("V1_PASSWORD");
-			_accessToken = properties.getProperty("V1_ACCESS_TOKEN");
-			
-			System.out.println("INSTANCE URL: " + _instanceUrl);
-			System.out.println("USERNAME: " + _username);
-			System.out.println("PASSWORD: " + _password);
-			System.out.println("ACCESS TOKEN: " + _accessToken + "\n");			
-		} catch (IOException e) {
-			e.printStackTrace();
+		//With V1_INSTANCE_URL (or V1_URL) in the environment, every setting comes from environment
+		//variables; otherwise from EnvFile.properties in the current directory. The two never mix,
+		//so the file's credentials are never sent to an instance named only in the environment.
+		Properties properties = new Properties();
+		if (setting(properties, "V1_INSTANCE_URL", "V1_URL") == null) {
+			try (FileReader reader = new FileReader("EnvFile.properties")) {
+				properties.load(reader);
+			} catch (IOException e) {
+				System.out.println("EnvFile.properties not read: " + e.getMessage());
+			}
 		}
-		
+		_instanceUrl = setting(properties, "V1_INSTANCE_URL", "V1_URL");
+		_username = setting(properties, "V1_USERNAME");
+		_password = setting(properties, "V1_PASSWORD");
+		_accessToken = setting(properties, "V1_ACCESS_TOKEN");
+
+		System.out.println("INSTANCE URL: " + _instanceUrl);
+		System.out.println("USERNAME: " + _username);
+		System.out.println("PASSWORD: " + (_password == null ? "(not set)" : "(set)"));
+		System.out.println("ACCESS TOKEN: " + (_accessToken == null ? "(not set)" : "(set)") + "\n");
+
 		//Check that we have an instance URL.
 		if (null == _instanceUrl) {
 			String message = "No instance URL found. Ending integration test run.";
@@ -83,6 +87,7 @@ public class APIClientIntegrationTestSuiteIT {
 		_connector = V1Connector.withInstanceUrl(_instanceUrl)
 				.withUserAgentHeader("JavaSDKIntegrationTests", "1.0")
 				.withAccessToken(_accessToken)
+				.withHttpClient(httpClient())
 				.build();
 
 		//Create a new project for integration test assets.
@@ -96,6 +101,36 @@ public class APIClientIntegrationTestSuiteIT {
 		_projectId = newAsset.getOid().getMomentless();
 	}
 	
+	/**
+	 * An HTTP client that honours the JVM's proxy and TLS system properties
+	 * (https.proxyHost, javax.net.ssl.trustStore, ...), for runs behind a proxy.
+	 * Use it only with access-token connectors: withHttpClient replaces the
+	 * builder that username/password and proxy credentials are set on.
+	 */
+	public static HttpClientBuilder httpClient() {
+		return HttpClientBuilder.create().useSystemProperties();
+	}
+
+	/**
+	 * Returns the first non-empty value among the named environment variables,
+	 * else among the same names in the given properties.
+	 */
+	private static String setting(Properties properties, String... names) {
+		for (String name : names) {
+			String value = System.getenv(name);
+			if (value != null && !value.isBlank()) {
+				return value;
+			}
+		}
+		for (String name : names) {
+			String value = properties.getProperty(name);
+			if (value != null && !value.isBlank()) {
+				return value;
+			}
+		}
+		return null;
+	}
+
 	@AfterSuite
 	public static void afterRun() {
 		System.out.println("\n*** Ending Integration Test Run ***\n");
