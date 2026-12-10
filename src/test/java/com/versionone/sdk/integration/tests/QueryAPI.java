@@ -1,14 +1,14 @@
 package com.versionone.sdk.integration.tests;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.interfaces.IServices;
 
@@ -16,7 +16,7 @@ public class QueryAPI {
 	
 	private static IServices _services;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.out.println("Running query API integration tests...");
 		_services = APIClientIntegrationTestSuiteIT.get_services();
@@ -129,7 +129,7 @@ public class QueryAPI {
 		}
       }
 
-      @Ignore
+      @Disabled
       @Test
       public void executeSubSelectJsonQueryTest() throws Exception{
 

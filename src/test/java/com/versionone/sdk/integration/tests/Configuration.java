@@ -1,9 +1,9 @@
 package com.versionone.sdk.integration.tests;
 
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.V1Configuration;
 import com.versionone.apiclient.V1Connector;
@@ -14,7 +14,7 @@ public class Configuration {
 
 	private static V1Connector _connector;
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.out.println("Running configuration integration tests...");
 		_connector = APIClientIntegrationTestSuiteIT.get_connector();

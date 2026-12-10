@@ -1,14 +1,16 @@
 package com.versionone.sdk.legacy.integration.tests;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import java.io.Reader;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Date;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.ProxyProvider;
 import com.versionone.apiclient.V1APIConnector;
@@ -31,25 +33,29 @@ public class ConnectorTests {
 	    } return Integer.parseInt(version);
 	}
     
-	@Before
+	@BeforeEach
 	public void clearCookes() {
 		V1APIConnector testMe = new V1APIConnector(V1_URL);
 		testMe.getCookiesJar().deleteAllCookies();
 	}
 
-	@Test(expected = ConnectionException.class)
-	public void testInvalidUser() throws ConnectionException {
-		if (getVersion() >= 9) {
-			throw new ConnectionException("Workaround doesn't work anymore");
-		}
-		V1APIConnector testMe = new V1APIConnector(V1_URL, "foo", "bar");
-		testMe.getData("rest-1.v1/Data/Scope/0");
+	@Test
+	public void testInvalidUser() {
+		assertThrows(ConnectionException.class, () -> {
+			if (getVersion() >= 9) {
+				throw new ConnectionException("Workaround doesn't work anymore");
+			}
+			V1APIConnector testMe = new V1APIConnector(V1_URL, "foo", "bar");
+			testMe.getData("rest-1.v1/Data/Scope/0");
+		});
 	}
 
-	@Test(expected = ConnectionException.class)
-	public void testInvalidUrl() throws ConnectionException {
-		V1APIConnector testMe = new V1APIConnector(V1_URL,V1_USERNAME, V1_PASSWORD);
-		testMe.getData("rest-1.v1/bogus");
+	@Test
+	public void testInvalidUrl() {
+		assertThrows(ConnectionException.class, () -> {
+			V1APIConnector testMe = new V1APIConnector(V1_URL, V1_USERNAME, V1_PASSWORD);
+			testMe.getData("rest-1.v1/bogus");
+		});
 	}
 
 	
@@ -57,25 +63,27 @@ public class ConnectorTests {
 	public void testValidUser() throws ConnectionException {
 		V1APIConnector testMe = new V1APIConnector(V1_URL, V1_USERNAME, V1_PASSWORD);
 		Reader results = testMe.getData("/rest-1.v1/Data/Scope/0");
-		Assert.assertTrue(results != null);
+		Assertions.assertTrue(results != null);
 	}
 
-	@Test(expected = ConnectionException.class)
-	public void testURLInvalidUserAfterValid() throws ConnectionException {
-		if (getVersion() >= 9) {
-			throw new ConnectionException("Workaround doesn't work anymore");
-		}
-		V1APIConnector testMe = new V1APIConnector(V1_URL, V1_USERNAME, V1_PASSWORD);
-		Reader results = testMe.getData("/rest-1.v1/Data/Scope/0");
-        testMe = new V1APIConnector(V1_URL);
-        results = testMe.getData("/meta.v1/Scope");
-		Assert.assertTrue(results != null);
-		testMe = new V1APIConnector(V1_URL, "foo", "bar");
-		testMe.getData("/rest-1.v1/Data/Scope/0");
+	@Test
+	public void testURLInvalidUserAfterValid() {
+		assertThrows(ConnectionException.class, () -> {
+			if (getVersion() >= 9) {
+				throw new ConnectionException("Workaround doesn't work anymore");
+			}
+			V1APIConnector testMe = new V1APIConnector(V1_URL, V1_USERNAME, V1_PASSWORD);
+			Reader results = testMe.getData("/rest-1.v1/Data/Scope/0");
+			testMe = new V1APIConnector(V1_URL);
+			results = testMe.getData("/meta.v1/Scope");
+			Assertions.assertTrue(results != null);
+			testMe = new V1APIConnector(V1_URL, "foo", "bar");
+			testMe.getData("/rest-1.v1/Data/Scope/0");
+		});
 	}
 	
 	@Test
-	@Ignore("Need to run it manually. Required proxy server.")
+	@Disabled("Need to run it manually. Required proxy server.")
 	public void testProxy() throws ConnectionException, URISyntaxException {
 		URI uri = new URI("http://integvm01.internal.corp:3128");
 		ProxyProvider proxy = new ProxyProvider(uri, "user1", "user1");
@@ -95,33 +103,35 @@ public class ConnectorTests {
 		ICookiesManager cookiesManager = testMe.getCookiesJar();
 		cookiesManager.addCookie(name1, value1, expireDate);
 		cookiesManager.addCookie(name2, value2, expireDate);
-		Assert.assertEquals(value1, cookiesManager.getCookie(name1));
-		Assert.assertEquals(value2, cookiesManager.getCookie(name2));
+		Assertions.assertEquals(value1, cookiesManager.getCookie(name1));
+		Assertions.assertEquals(value2, cookiesManager.getCookie(name2));
 		cookiesManager.deleteCookie(name1);
-		Assert.assertEquals(null, cookiesManager.getCookie(name1));
-		Assert.assertEquals(value2, cookiesManager.getCookie(name2));
+		Assertions.assertEquals(null, cookiesManager.getCookie(name1));
+		Assertions.assertEquals(value2, cookiesManager.getCookie(name2));
 	}
 
-	@Test(expected = ConnectionException.class)
-	public void testEmptyUserAfterValid() throws ConnectionException {
-		if (getVersion() >= 9) {
-			throw new ConnectionException("Workaround doesn't work anymore");
-		}
-		V1APIConnector testMe = new V1APIConnector(V1_URL, V1_USERNAME, V1_USERNAME);
-		testMe.getData("/rest-1.v1/Data/Scope/0");
-		testMe = new V1APIConnector(V1_URL, "", "");
-		testMe.getData("/rest-1.v1/Data/Scope/0");
+	@Test
+	public void testEmptyUserAfterValid() {
+		assertThrows(ConnectionException.class, () -> {
+			if (getVersion() >= 9) {
+				throw new ConnectionException("Workaround doesn't work anymore");
+			}
+			V1APIConnector testMe = new V1APIConnector(V1_URL, V1_USERNAME, V1_USERNAME);
+			testMe.getData("/rest-1.v1/Data/Scope/0");
+			testMe = new V1APIConnector(V1_URL, "", "");
+			testMe.getData("/rest-1.v1/Data/Scope/0");
+		});
 	}
 
-	@Test()
+	@Test
 	public void testUserAgentHeadersWithOutApp() {
 		V1APIConnector testMe = new V1APIConnector(V1_URL, V1_USERNAME, V1_USERNAME);
 		Package p = this.getClass().getPackage();
 		String header = "Java/" + System.getProperty("java.version") + " " + p.getImplementationTitle() + "/" + p.getImplementationVersion();
-		Assert.assertEquals("", header, testMe.getUserAgentHeader());
+		Assertions.assertEquals(header, testMe.getUserAgentHeader(), "");
 	}
 
-	@Test()
+	@Test
 	public void testUserAgentHeadersWithApp() {
 		V1APIConnector testMe = new V1APIConnector(V1_URL, V1_USERNAME, V1_USERNAME);
 		String app_name = "myApp";
@@ -130,6 +140,6 @@ public class ConnectorTests {
 		Package p = this.getClass().getPackage();
 		String header = "Java/" + System.getProperty("java.version") + " " + p.getImplementationTitle() + "/" + p.getImplementationVersion();
 		header = header + " " + app_name + "/" + app_version;
-		Assert.assertEquals("", header, testMe.getUserAgentHeader());
+		Assertions.assertEquals(header, testMe.getUserAgentHeader(), "");
 	}
 }

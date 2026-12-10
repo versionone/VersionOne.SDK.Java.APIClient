@@ -1,7 +1,7 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.FileAPIConnector;
 
@@ -15,8 +15,8 @@ public class FileAPIConnectorTests {
 		FileAPIConnector connector = new FileAPIConnector("testdata/SingleTestData.xml", "rest-1.v1/Data");
 		connector.getData("Story?sel=Name");
 		
-		Assert.assertEquals(expectedRequest, connector.getLastPath());
-		Assert.assertEquals(expectedResult, connector.getLastData());		
+		Assertions.assertEquals(expectedRequest, connector.getLastPath());
+		Assertions.assertEquals(expectedResult, connector.getLastData());		
 	}
 	
 	@Test
@@ -29,8 +29,8 @@ public class FileAPIConnectorTests {
 		FileAPIConnector connector = new FileAPIConnector("testdata/SingleTestData.xml", "rest-1.v1/Data");
 		connector.sendData("Story", postData);
 		
-		Assert.assertEquals(expectedRequest, connector.getLastPath());
-		Assert.assertEquals(expectedResult, connector.getLastData());		
+		Assertions.assertEquals(expectedRequest, connector.getLastPath());
+		Assertions.assertEquals(expectedResult, connector.getLastData());		
 	}
 	
 }

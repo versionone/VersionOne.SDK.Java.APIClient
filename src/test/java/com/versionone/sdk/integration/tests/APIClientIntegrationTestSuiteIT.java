@@ -4,10 +4,10 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.Properties;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.runner.RunWith;
-import org.junit.runners.Suite;
+import org.junit.platform.suite.api.AfterSuite;
+import org.junit.platform.suite.api.BeforeSuite;
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
 
 import com.versionone.DB.DateTime;
 import com.versionone.Oid;
@@ -18,10 +18,10 @@ import com.versionone.apiclient.interfaces.IAssetType;
 import com.versionone.apiclient.interfaces.IAttributeDefinition;
 import com.versionone.apiclient.interfaces.IServices;
 
-@RunWith(Suite.class)
+@Suite
 
 //NOTE: Add classes here to include in integration test run using Maven "verify" goal.
-@Suite.SuiteClasses({ 
+@SelectClasses({ 
 	AttachmentsAndImages.class,	
 	Configuration.class,
 	Connector.class,
@@ -43,7 +43,7 @@ public class APIClientIntegrationTestSuiteIT {
 	private static IServices _services;
 	private static Oid _projectId;
 	
-	@BeforeClass
+	@BeforeSuite
 	public static void beforeRun() throws Exception {
 		
 		System.out.println("\n*** Beginning Integration Test Run ***\n");
@@ -96,7 +96,7 @@ public class APIClientIntegrationTestSuiteIT {
 		_projectId = newAsset.getOid().getMomentless();
 	}
 	
-	@AfterClass
+	@AfterSuite
 	public static void afterRun() {
 		System.out.println("\n*** Ending Integration Test Run ***\n");
 	}

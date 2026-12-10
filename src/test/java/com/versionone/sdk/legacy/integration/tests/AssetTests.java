@@ -1,12 +1,13 @@
 package com.versionone.sdk.legacy.integration.tests;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNotSame;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.versionone.Oid;
 import com.versionone.apiclient.Asset;
@@ -31,7 +32,7 @@ public class AssetTests {
     private IServices _services;
     private IAssetType _assetType;
 
-    @Before
+    @BeforeEach
     public void setup() throws Exception {
         EnvironmentContext environment = new EnvironmentContext();
         _metaModel = environment.getMetaModel();
@@ -92,12 +93,14 @@ public class AssetTests {
 	}
 
 	//	Error: Invalid asset
-    @Test(expected = OidException.class)
-    public void testSetInvalidOidOnAsset() throws V1Exception{
-        Asset newStory = _services.createNew(_assetType, APIClientLegacyIntegrationTestSuiteIT.get_projectId());
-        newStory.setOid(Oid.fromToken("", _metaModel));
-        assertNull(newStory.getOid());
-    }
+    @Test
+    public void testSetInvalidOidOnAsset() throws V1Exception {
+		assertThrows(OidException.class, () -> {
+			Asset newStory = _services.createNew(_assetType, APIClientLegacyIntegrationTestSuiteIT.get_projectId());
+			newStory.setOid(Oid.fromToken("", _metaModel));
+			assertNull(newStory.getOid());
+		});
+	}
 
     //	Error: Asset doesn't exists
     @Test
@@ -177,7 +180,7 @@ public class AssetTests {
         story.setAttributeValue(nameAttribute, "AssetTests: Update an Scalar - Name updated");
         _services.save(story);
 
-        assertNotSame("Values:", oldName, story.getAttribute(nameAttribute).getValue().toString());
+        assertNotSame(oldName, story.getAttribute(nameAttribute).getValue().toString(), "Values:");
     }
 
 

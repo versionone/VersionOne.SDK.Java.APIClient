@@ -1,7 +1,6 @@
 package com.versionone.sdk.unit.tests;
 
 import com.github.tomakehurst.wiremock.WireMockServer;
-import com.github.tomakehurst.wiremock.junit.WireMockRule;
 import com.sun.jna.platform.win32.Guid.GUID;
 import com.versionone.apiclient.*;
 import com.versionone.apiclient.exceptions.APIException;
@@ -10,9 +9,8 @@ import com.versionone.apiclient.exceptions.OidException;
 import com.versionone.apiclient.exceptions.V1Exception;
 import com.versionone.apiclient.filters.FilterTerm;
 
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.Oid;
 import com.versionone.apiclient.interfaces.IAssetType;
@@ -43,8 +41,8 @@ public class ServicesTests extends ServicesTesterBase {
 		String expectedUpdatePath = String.format("Data/Story?Comment='%s'", changeComment.replace(' ','+'));
 		subject.save(myAsset, changeComment);
 
-		Assert.assertEquals(myAsset.getOid().getToken(), "Story:1025");
-		Assert.assertEquals(expectedUpdatePath, getDataConnector().getLastPath());
+		Assertions.assertEquals(myAsset.getOid().getToken(), "Story:1025");
+		Assertions.assertEquals(expectedUpdatePath, getDataConnector().getLastPath());
 	}
 
 	@Test
@@ -57,8 +55,8 @@ public class ServicesTests extends ServicesTesterBase {
 		QueryResult r = subject.retrieve(q);
 		Asset a = r.getAssets()[0];
 		Attribute attrib = a.getAttribute(def);
-		Assert.assertNotNull(attrib);
-		Assert.assertEquals(0, attrib.getValues().length);
+		Assertions.assertNotNull(attrib);
+		Assertions.assertEquals(0, attrib.getValues().length);
 	}
 
 	@Test
@@ -78,9 +76,9 @@ public class ServicesTests extends ServicesTesterBase {
 		String expectedUpdateData = "<Asset href=\"/VersionOne/rest-1.v1/Data/Story/1040/1\" id=\"Story:1040:1\"><Attribute name=\"Name\">Fred</Attribute></Asset>";
 		String expectedUpdatePath = "Data/Story/1040";
 		subject.save(asset);
-		Assert.assertEquals(asset.getOid().getToken(), "Story:1040:1");
-		Assert.assertEquals(expectedUpdateData, getDataConnector().getLastData());
-		Assert.assertEquals(expectedUpdatePath, getDataConnector().getLastPath());
+		Assertions.assertEquals(asset.getOid().getToken(), "Story:1040:1");
+		Assertions.assertEquals(expectedUpdateData, getDataConnector().getLastData());
+		Assertions.assertEquals(expectedUpdatePath, getDataConnector().getLastPath());
 	}
 
 	@Test
@@ -99,9 +97,9 @@ public class ServicesTests extends ServicesTesterBase {
 		String expectedUpdateData = "<Asset href=\"/VersionOne/rest-1.v1/Data/Story/1063/1\" id=\"Story:1063:1\"><Relation name=\"Owners\"><Asset href=\"/VersionOne/rest-1.v1/Data/Member/1004\" idref=\"Member:1004\"></Asset></Relation></Asset>";
 		String expectedUpdatePath = "Data/Story/1063";
 		subject.save(asset);
-		Assert.assertEquals(asset.getOid().getToken(), "Story:1063:1");
-		Assert.assertEquals(expectedUpdateData, getDataConnector().getLastData());
-		Assert.assertEquals(expectedUpdatePath, getDataConnector().getLastPath());
+		Assertions.assertEquals(asset.getOid().getToken(), "Story:1063:1");
+		Assertions.assertEquals(expectedUpdateData, getDataConnector().getLastData());
+		Assertions.assertEquals(expectedUpdatePath, getDataConnector().getLastPath());
 	}
 
 	@Test
@@ -116,13 +114,13 @@ public class ServicesTests extends ServicesTesterBase {
         query.getSelection().add(ownersAttribute);
         QueryResult result = subject.retrieve(query);
 
-        Assert.assertEquals(1, result.getTotalAvaliable());
+        Assertions.assertEquals(1, result.getTotalAvaliable());
 
         Asset story = result.getAssets()[0];
-        Assert.assertFalse(story.hasChanged());
+        Assertions.assertFalse(story.hasChanged());
 
         story.removeAttributeValue(ownersAttribute, "Member:1001");
-        Assert.assertTrue(story.hasChanged());
+        Assertions.assertTrue(story.hasChanged());
 	}
 
 	@Test
@@ -137,13 +135,13 @@ public class ServicesTests extends ServicesTesterBase {
         query.getSelection().add(ownersAttribute);
         QueryResult result = subject.retrieve(query);
 
-        Assert.assertEquals(1, result.getTotalAvaliable());
+        Assertions.assertEquals(1, result.getTotalAvaliable());
 
         Asset story = result.getAssets()[0];
-        Assert.assertFalse(story.hasChanged());
+        Assertions.assertFalse(story.hasChanged());
 
         story.addAttributeValue(ownersAttribute, "Member:1002");
-        Assert.assertTrue(story.hasChanged());
+        Assertions.assertTrue(story.hasChanged());
 	}
 
 	@Test
@@ -156,11 +154,11 @@ public class ServicesTests extends ServicesTesterBase {
 		QueryResult r = subject.retrieve(q);
 
 		Asset asset = r.getAssets()[0];
-		Assert.assertFalse(asset.hasChanged());
+		Assertions.assertFalse(asset.hasChanged());
 
 		IAttributeDefinition nameAttributeDefinition = assetType.getAttributeDefinition("Name");
 		asset.setAttributeValue(nameAttributeDefinition, "Fred");
-		Assert.assertTrue(asset.hasChanged());
+		Assertions.assertTrue(asset.hasChanged());
 	}
 	
 	@Test
@@ -181,7 +179,7 @@ public class ServicesTests extends ServicesTesterBase {
 
 		UUID payloadFromResult = (UUID) result.getAssets()[0].getAttribute(payloadAttribute).getValue();
 
-		Assert.assertEquals(payloadGuid, payloadFromResult);
+		Assertions.assertEquals(payloadGuid, payloadFromResult);
 		
 	}
 
@@ -198,13 +196,13 @@ public class ServicesTests extends ServicesTesterBase {
 		try {
 			subject.retrieve(query);
 		} catch (IllegalArgumentException ex) {
-			Assert.assertEquals(
+			Assertions.assertEquals(
 					"value must not be null.",
 					ex.getMessage());
 			return;
 		}
 
-		Assert.fail("Expected to raise IllegalArgumentException, but did not.");
+		Assertions.fail("Expected to raise IllegalArgumentException, but did not.");
 	}
 	 
 }

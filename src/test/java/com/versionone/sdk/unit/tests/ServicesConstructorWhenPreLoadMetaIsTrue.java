@@ -1,13 +1,16 @@
 package com.versionone.sdk.unit.tests;
 
-import com.github.tomakehurst.wiremock.client.WireMock;
-import com.github.tomakehurst.wiremock.junit.WireMockClassRule;
+import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
 import com.versionone.apiclient.Services;
 import com.versionone.apiclient.V1Connector;
 import com.versionone.apiclient.interfaces.IAssetType;
 import com.versionone.apiclient.interfaces.IServices;
-import org.junit.*;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.api.BeforeAll;
 
+import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig;
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
@@ -18,14 +21,15 @@ public class ServicesConstructorWhenPreLoadMetaIsTrue {
     private static IAssetType AssetTypeType;
     private static IAssetType PrimaryRelationType;
 
-    @ClassRule
-    public static WireMockClassRule wireMockRule = new WireMockClassRule(8282);
-    @Rule
-    public WireMockClassRule instanceRule = wireMockRule;
+    @RegisterExtension
+    static WireMockExtension wireMockRule = WireMockExtension.newInstance()
+            .options(wireMockConfig().port(8282))
+            // stubs are registered once in @BeforeAll and the request counts span all tests
+            .resetOnEachTest(false)
+            .build();
 
-    @BeforeClass
+    @BeforeAll
     public static void setUp() throws Exception {
-        WireMock.configureFor("localhost", 8282);
         wireMockRule.stubFor(get(urlEqualTo("/meta.v1/"))
                 .willReturn(aResponse()
                         .withStatus(200)
@@ -40,11 +44,6 @@ public class ServicesConstructorWhenPreLoadMetaIsTrue {
         PrimaryRelationType = SUT.getMeta().getAssetType("PrimaryRelation");
     }
 
-    @AfterClass
-    public static void end() {
-        wireMockRule.stop();
-    }
-
     @Test
     public void itShouldCallFullMetaRoute() {
         wireMockRule.verify(1, getRequestedFor(urlEqualTo("/meta.v1/")));
@@ -52,7 +51,7 @@ public class ServicesConstructorWhenPreLoadMetaIsTrue {
 
     @Test
     public void itShouldLetMeGetTheAssetTypeType() {
-        Assert.assertNotNull(AssetTypeType);
+        Assertions.assertNotNull(AssetTypeType);
     }
 
     @Test
@@ -62,7 +61,7 @@ public class ServicesConstructorWhenPreLoadMetaIsTrue {
 
     @Test
     public void itShouldLetMeGetThePrimaryRelationType() {
-        Assert.assertNotNull(PrimaryRelationType);
+        Assertions.assertNotNull(PrimaryRelationType);
     }
 
     @Test

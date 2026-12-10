@@ -1,10 +1,12 @@
 package com.versionone.sdk.unit.tests;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import java.util.Calendar;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.Oid;
 import com.versionone.apiclient.AttributeSelection;
@@ -31,7 +33,7 @@ public class QueryURLBuilderTests {
     @Test
     public void simpleQuery() throws APIException {
         QueryURLBuilder testMe = new QueryURLBuilder(new Query(new MockAssetType()), false);
-        Assert.assertEquals("Data/Mock?sel=", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=", testMe.toString());
     }
 
     @Test
@@ -42,7 +44,7 @@ public class QueryURLBuilderTests {
         query.getSelection().add(new MockAttributeDefinition("Nickname"));
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=Mock.DefaultRole%2CMock.Name%2CMock.Nickname", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=Mock.DefaultRole%2CMock.Name%2CMock.Nickname", testMe.toString());
     }
 
     @Test
@@ -51,7 +53,7 @@ public class QueryURLBuilderTests {
         query.setFind(new QueryFind("TextToFind"));
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=&find=TextToFind", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=&find=TextToFind", testMe.toString());
     }
 
     @Test
@@ -63,7 +65,7 @@ public class QueryURLBuilderTests {
         query.setFind(new QueryFind("TextToFind", findin));
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=&find=TextToFind&findin=Mock.Name%2CMock.Description", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=&find=TextToFind&findin=Mock.Name%2CMock.Description", testMe.toString());
     }
 
     @Test
@@ -74,7 +76,7 @@ public class QueryURLBuilderTests {
         query.setFilter(term);
 
         QueryURLBuilder testMe = new QueryURLBuilder(query,false);
-        Assert.assertEquals("Data/Mock?sel=&where=Mock.Name%3D%27Jerry%27%27s+Story%27", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=&where=Mock.Name%3D%27Jerry%27%27s+Story%27", testMe.toString());
     }
 
     @Test
@@ -85,7 +87,7 @@ public class QueryURLBuilderTests {
         query.setFilter(term);
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=&where=Mock.Name%3D%27test+%26+%23%27", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=&where=Mock.Name%3D%27test+%26+%23%27", testMe.toString());
     }
 
     @Test
@@ -96,7 +98,7 @@ public class QueryURLBuilderTests {
         query.setFilter(term);
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=&where=%2BMock.Name", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=&where=%2BMock.Name", testMe.toString());
     }
 
     @Test
@@ -110,7 +112,7 @@ public class QueryURLBuilderTests {
         query.setFilter(term);
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=Mock.DefaultRole%2CMock.Name%2CMock.Nickname&where=Mock.Name%3D%27Jerry%27",
+        Assertions.assertEquals("Data/Mock?sel=Mock.DefaultRole%2CMock.Name%2CMock.Nickname&where=Mock.Name%3D%27Jerry%27",
                 testMe.toString());
     }
 
@@ -124,7 +126,7 @@ public class QueryURLBuilderTests {
         query.getOrderBy().minorSort(estimateAttribute, OrderBy.Order.Ascending);
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=Mock.Name%2CMock.Estimate&sort=Mock.Estimate", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=Mock.Name%2CMock.Estimate&sort=Mock.Estimate", testMe.toString());
     }
 
     @Test
@@ -134,7 +136,7 @@ public class QueryURLBuilderTests {
         query.getSelection().add(new MockAttributeDefinition("Name"));
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Story/1094/Name?", testMe.toString());
+        Assertions.assertEquals("Data/Story/1094/Name?", testMe.toString());
     }
 
     @Test
@@ -144,22 +146,24 @@ public class QueryURLBuilderTests {
         query.getSelection().add(new MockAttributeDefinition("Name"));
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Story/1094/15/Name?", testMe.toString());
+        Assertions.assertEquals("Data/Story/1094/15/Name?", testMe.toString());
     }
 
-    @Test(expected = UnsupportedOperationException.class)
+    @Test
     public void storyFailure() {
-        Oid storyId = new Oid(new MockAssetType("Story"), 1094, 15);
-        @SuppressWarnings("unused")
-        Query query = new Query(storyId, true);
-    }
+		assertThrows(UnsupportedOperationException.class, () -> {
+			Oid storyId = new Oid(new MockAssetType("Story"), 1094, 15);
+			@SuppressWarnings("unused")
+			Query query = new Query(storyId, true);
+		});
+	}
 
     @Test
     public void task() throws Exception {
         Query query = new Query(new MockAssetType("Task"), new MockAttributeDefinition("Story", AttributeType.Relation));
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Task?sel=Mock.Story", testMe.toString());
+        Assertions.assertEquals("Data/Task?sel=Mock.Story", testMe.toString());
     }
 
     @Test
@@ -169,11 +173,11 @@ public class QueryURLBuilderTests {
         query.getPaging().setStart(5);
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=Mock.Name&page=2147483647%2C5", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=Mock.Name&page=2147483647%2C5", testMe.toString());
 
         query.getPaging().setPageSize(10);
         testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=Mock.Name&page=10%2C5", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=Mock.Name&page=10%2C5", testMe.toString());
     }
 
     @Test
@@ -183,7 +187,7 @@ public class QueryURLBuilderTests {
         query.setNeedTotal(true);
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=Mock.Name&needTotal=true", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=Mock.Name&needTotal=true", testMe.toString());
     }
 
     @Test
@@ -195,7 +199,7 @@ public class QueryURLBuilderTests {
         query.setAsOf(testDate.getTime());
 
         QueryURLBuilder testMe = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=&asof=2007-10-01T03%3A00%3A00", testMe.toString());
+        Assertions.assertEquals("Data/Mock?sel=&asof=2007-10-01T03%3A00%3A00", testMe.toString());
     }
 
     @Test
@@ -213,7 +217,7 @@ public class QueryURLBuilderTests {
         query.setFilter(filter);
 
         String queryString = builder.toString();
-        Assert.assertEquals("Data/Mock?sel=Mock.Name&where=Mock.ChangeDate%3E%272012-06-21T15%3A17%3A53.504%27", queryString);
+        Assertions.assertEquals("Data/Mock?sel=Mock.Name&where=Mock.ChangeDate%3E%272012-06-21T15%3A17%3A53.504%27", queryString);
     }
 
     @Test
@@ -233,7 +237,7 @@ public class QueryURLBuilderTests {
         query.setFilter(filter);
 
         String queryString = builder.toString();
-        Assert.assertEquals("Data/Mock?sel=Mock.Name&where=Mock.ChangeDate%3D%24requestedDate&with=%24requestedDate%3D2012-06-21T15%3A17%3A53.504", queryString);
+        Assertions.assertEquals("Data/Mock?sel=Mock.Name&where=Mock.ChangeDate%3D%24requestedDate&with=%24requestedDate%3D2012-06-21T15%3A17%3A53.504", queryString);
     }
 
     @Test
@@ -249,11 +253,11 @@ public class QueryURLBuilderTests {
         query.getSelection().add(new MockAttributeDefinition("Reference"));
 
         QueryURLBuilder builder = new QueryURLBuilder(query, false);
-        Assert.assertEquals("Data/Mock?sel=Mock.Reference&where=Mock.Name%3D%24Name&with=%24Name%3DName1%2CName2%2CName3", builder.toString());
+        Assertions.assertEquals("Data/Mock?sel=Mock.Reference&where=Mock.Name%3D%24Name&with=%24Name%3DName1%2CName2%2CName3", builder.toString());
     }
 
     @Test
-    @Ignore("Integration test, requires V1 Server")
+    @Disabled("Integration test, requires V1 Server")
     public void QueryTrackedEpicsByProject() throws APIException {
         IAPIConnector metaConnector = new V1APIConnector(versionOneUrl + "meta.v1/", "admin", "admin");
         IMetaModel metaModel = new MetaModel(metaConnector);
@@ -287,12 +291,12 @@ public class QueryURLBuilderTests {
 
         QueryURLBuilder builder = new QueryURLBuilder(query, false);
         String result = builder.toString();
-        Assert.assertEquals("Data/Epic?sel=&where=(Epic.Scope.ParentMeAndUp[AssetState!=%27Closed%27]=%27Scope%3A1025%27;" +
+        Assertions.assertEquals("Data/Epic?sel=&where=(Epic.Scope.ParentMeAndUp[AssetState!=%27Closed%27]=%27Scope%3A1025%27;" +
                 "Epic.AssetState!=%27Closed%27;-Epic.SuperAndUp[Scope.ParentMeAndUp[AssetState!=%27Closed%27]=%27Scope:1025%27])", result);
     }
 
     @Test
-    @Ignore("Integration test, requires V1 Server")
+    @Disabled("Integration test, requires V1 Server")
     public void QueryTrackedEpicsForMultipleProjectsUsingVariables() throws APIException {
         IAPIConnector metaConnector = new V1APIConnector(versionOneUrl + "meta.v1/", "admin", "admin");
         IMetaModel metaModel = new MetaModel(metaConnector);
@@ -322,7 +326,7 @@ public class QueryURLBuilderTests {
 
         QueryURLBuilder builder = new QueryURLBuilder(query, false);
         String result = builder.toString();
-        Assert.assertEquals("Data/Epic?sel=&where=(Epic.AssetState!=%27Closed%27;Epic.Scope=$Scope;-Epic.SuperAndUp[Scope=$Scope])" +
+        Assertions.assertEquals("Data/Epic?sel=&where=(Epic.AssetState!=%27Closed%27;Epic.Scope=$Scope;-Epic.SuperAndUp[Scope=$Scope])" +
                 "&with=$Scope=Scope%3A2176", result);
     }
 }

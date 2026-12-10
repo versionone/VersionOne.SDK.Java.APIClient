@@ -1,7 +1,7 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.Oid;
 import com.versionone.apiclient.NoOpTerm;
@@ -21,17 +21,17 @@ public class QueryFilterTests extends MetaTestBase {
 
     @Test
     public void nullToken() throws V1Exception {
-        Assert.assertEquals(null, new NoOpTerm().getToken());
-        Assert.assertEquals(null, new AndFilterTerm().getToken());
-        Assert.assertEquals(null, new OrFilterTerm().getToken());
-        Assert.assertEquals(null, new FilterTerm(getWorkitemToDo()).getToken());
+        Assertions.assertEquals(null, new NoOpTerm().getToken());
+        Assertions.assertEquals(null, new AndFilterTerm().getToken());
+        Assertions.assertEquals(null, new OrFilterTerm().getToken());
+        Assertions.assertEquals(null, new FilterTerm(getWorkitemToDo()).getToken());
     }
 
     @Test
     public void toToken() throws Exception {
         FilterTerm term = new FilterTerm(getWorkitemScope());
         term.equal(new Object[]{getScopeOid(2)});
-        Assert.assertEquals("Workitem.Scope='Scope:2'", term.getToken());
+        Assertions.assertEquals("Workitem.Scope='Scope:2'", term.getToken());
     }
 
     @Test
@@ -42,7 +42,7 @@ public class QueryFilterTests extends MetaTestBase {
         FilterTerm term2 = new FilterTerm(getWorkitemScope());
         term2.equal(new Object[]{getScopeOid(2)});
 
-        Assert.assertEquals("(Workitem.Parent='Theme:48';Workitem.Scope='Scope:2')",
+        Assertions.assertEquals("(Workitem.Parent='Theme:48';Workitem.Scope='Scope:2')",
                 new AndFilterTerm(new IFilterTerm[]{term1, term2}).getToken());
     }
 
@@ -67,7 +67,7 @@ public class QueryFilterTests extends MetaTestBase {
 
         OrFilterTerm o = new OrFilterTerm(and1, and2);
 
-        Assert.assertEquals("((Workitem.Parent='Theme:5','Theme:6';Workitem.Scope='Scope:0')|(Workitem.Parent!='Theme:7','Theme:8';Workitem.Scope!='Scope:1'))",
+        Assertions.assertEquals("((Workitem.Parent='Theme:5','Theme:6';Workitem.Scope='Scope:0')|(Workitem.Parent!='Theme:7','Theme:8';Workitem.Scope!='Scope:1'))",
                 o.getToken());
     }
 
@@ -90,7 +90,7 @@ public class QueryFilterTests extends MetaTestBase {
 
         OrFilterTerm o = new OrFilterTerm(and1, and2);
 
-        Assert.assertEquals("((Workitem.ToDo>'5';Workitem.ToDo<'10')|(Workitem.ToDo>='20';Workitem.ToDo<='30'))", o.getToken());
+        Assertions.assertEquals("((Workitem.ToDo>'5';Workitem.ToDo<'10')|(Workitem.ToDo>='20';Workitem.ToDo<='30'))", o.getToken());
     }
 
     @Test
@@ -100,7 +100,7 @@ public class QueryFilterTests extends MetaTestBase {
         AndFilterTerm a1 = new AndFilterTerm(o1, o2);
         AndFilterTerm a2 = new AndFilterTerm(a1);
 
-        Assert.assertEquals(null, a2.getToken());
+        Assertions.assertEquals(null, a2.getToken());
     }
 
     @Test
@@ -112,6 +112,6 @@ public class QueryFilterTests extends MetaTestBase {
         AndFilterTerm a1 = new AndFilterTerm(o1, o2);
         AndFilterTerm a2 = new AndFilterTerm(a1);
 
-        Assert.assertEquals("Workitem.ToDo>'5'", a2.getToken());
+        Assertions.assertEquals("Workitem.ToDo>'5'", a2.getToken());
     }
 }

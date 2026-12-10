@@ -1,11 +1,12 @@
 package com.versionone.sdk.legacy.integration.tests;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import java.net.URISyntaxException;
 
-import junit.framework.Assert;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.Connectors;
 import com.versionone.apiclient.EnvironmentContext;
@@ -23,7 +24,7 @@ public class EnvironmentContextTests {
     private EnvironmentContext _defaultTarget;
     private EnvironmentContext _nonDefaultTarget;
 
-    @Before
+    @BeforeEach
     public void setup() throws Exception {
 
         _defaultTarget = new EnvironmentContext();
@@ -80,56 +81,58 @@ public class EnvironmentContextTests {
     @Test
     public void testGetMetaModel(){
         IMetaModel model = _defaultTarget.getMetaModel();
-        Assert.assertNotNull(model);
+        assertNotNull(model);
         model = _nonDefaultTarget.getMetaModel();
-        Assert.assertNotNull(model);
+        assertNotNull(model);
     }
 
     //retrieve services using environmentContext
     @Test
     public void testGetServices(){
         IServices services = _defaultTarget.getServices();
-        Assert.assertNotNull(services);
+        assertNotNull(services);
         services = _nonDefaultTarget.getServices();
-        Assert.assertNotNull(services);
+        assertNotNull(services);
     }
 
     @Test
     public void testGetMetaModelWithProxy() throws URISyntaxException {
         IMetaModel model = _defaultTarget.getMetaModelWithProxy();
-        Assert.assertNotNull(model);
+        assertNotNull(model);
         model = _nonDefaultTarget.getMetaModelWithProxy();
-        Assert.assertNotNull(model);
+        assertNotNull(model);
     }
 
     @Test
     public void testGetServicesWithProxy() throws URISyntaxException {
         IServices services = _defaultTarget.getServicesWithProxy();
-        Assert.assertNotNull(services);
+        assertNotNull(services);
         services = _nonDefaultTarget.getServicesWithProxy();
-        Assert.assertNotNull(services);
+        assertNotNull(services);
     }
 
     @Test
     public void testGetV1Configuration() {
         V1Configuration config = _defaultTarget.getV1Configuration();
-        Assert.assertNotNull(config);
+        assertNotNull(config);
         config = _nonDefaultTarget.getV1Configuration();
-        Assert.assertNotNull(config);
+        assertNotNull(config);
     }
 
     @Test
     public void testGetV1ConfigurationWithProxy() throws URISyntaxException {
         V1Configuration config = _defaultTarget.getV1ConfigurationWithProxy();
-        Assert.assertNotNull(config);
+        assertNotNull(config);
         config = _nonDefaultTarget.getV1ConfigurationWithProxy();
-        Assert.assertNotNull(config);
+        assertNotNull(config);
     }
 
     @SuppressWarnings("unused")
-	@Test(expected = IllegalArgumentException.class)
-    public void testNullModelsAndServices(){
-        EnvironmentContext context = new EnvironmentContext(null);
-    }
+	@Test
+    public void testNullModelsAndServices() {
+		assertThrows(IllegalArgumentException.class, () -> {
+			EnvironmentContext context = new EnvironmentContext(null);
+		});
+	}
 
 }

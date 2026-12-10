@@ -1,8 +1,9 @@
 package com.versionone.sdk.integration.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -11,8 +12,8 @@ import java.util.Calendar;
 import java.util.Date;
 
 import org.apache.commons.lang3.time.DateUtils;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.DB.DateTime;
 import com.versionone.Oid;
@@ -48,7 +49,7 @@ public class QueryAssets {
 	private static String _accessToken;
 	private static Oid _projectId;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.out.println("Running query assets integration tests...");
 		_services = APIClientIntegrationTestSuiteIT.get_services();
@@ -57,10 +58,12 @@ public class QueryAssets {
 		_projectId = APIClientIntegrationTestSuiteIT.get_projectId();
 	}
 
-	@Test(expected = OidException.class)
-	public void queryInvalidOid() throws OidException {
-		@SuppressWarnings("unused")
-		Oid invalidOid = _services.getOid("unknown:007");
+	@Test
+	public void queryInvalidOid() {
+		assertThrows(OidException.class, () -> {
+			@SuppressWarnings("unused")
+			Oid invalidOid = _services.getOid("unknown:007");
+		});
 	}
 
 	@Test
@@ -81,10 +84,12 @@ public class QueryAssets {
 		assertTrue(story.getAttribute(nameAttribute).getValue().toString().equals(name));
 	}
 
-	@Test(expected = MetaException.class)
+	@Test
 	public void queryUnknownSingleAssetTest() {
-		@SuppressWarnings("unused")
-		IAssetType storyType = _services.getMeta().getAssetType("Unknown");
+		assertThrows(MetaException.class, () -> {
+			@SuppressWarnings("unused")
+			IAssetType storyType = _services.getMeta().getAssetType("Unknown");
+		});
 	}
 
 	@Test
@@ -145,11 +150,13 @@ public class QueryAssets {
 	}
 
 	@SuppressWarnings("unused")
-	@Test(expected = MetaException.class)
+	@Test
 	public void queryUnknownAttributeTest() throws V1Exception {
-		IAssetType storyType = _services.getMeta().getAssetType("Story");
-		Asset newStory = _services.createNew(storyType, _projectId);
-		IAttributeDefinition queryUnknowAttribute = storyType.getAttributeDefinition("Unknown");
+		assertThrows(MetaException.class, () -> {
+			IAssetType storyType = _services.getMeta().getAssetType("Story");
+			Asset newStory = _services.createNew(storyType, _projectId);
+			IAttributeDefinition queryUnknowAttribute = storyType.getAttributeDefinition("Unknown");
+		});
 	}
 
 	@SuppressWarnings("unused")
@@ -294,9 +301,11 @@ public class QueryAssets {
 	}
 
 	@SuppressWarnings("unused")
-	@Test(expected = MetaException.class)
+	@Test
 	public void queryFindUnknownAssetTest() {
-		Query query = new Query(_services.getMeta().getAssetType("Unknown"));
+		assertThrows(MetaException.class, () -> {
+			Query query = new Query(_services.getMeta().getAssetType("Unknown"));
+		});
 	}
 
 	@Test
@@ -420,7 +429,7 @@ public class QueryAssets {
 	@Test
 	public void queryAttachment() throws V1Exception, IOException {
 		String file = "com/versionone/apiclient/versionone.png";
-		assertNotNull("Test file missing", Thread.currentThread().getContextClassLoader().getResource(file));
+		assertNotNull(Thread.currentThread().getContextClassLoader().getResource(file), "Test file missing");
 		String mimeType = MimeType.resolve(file);
 
 		IAttachments attachments = new Attachments(V1Connector.withInstanceUrl(_instanceUrl).withUserAgentHeader(".NET_SDK_Integration_Test", "1.0")

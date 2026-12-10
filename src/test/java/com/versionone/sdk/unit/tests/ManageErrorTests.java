@@ -17,8 +17,8 @@ import org.apache.http.message.BasicHttpResponse;
 import org.apache.http.message.BasicStatusLine;
 import org.apache.http.protocol.HttpContext;
 import org.apache.http.protocol.HttpRequestExecutor;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.V1Connector;
 import com.versionone.apiclient.exceptions.V1Exception;
@@ -32,7 +32,7 @@ public class ManageErrorTests {
         V1Connector connector = createV1ConnectorStub(new BasicStatusLine(HTTP_11, 404, "Not Found"),
             inputText.getBytes(StandardCharsets.UTF_8), "text/plain");
         Reader response = connector.sendData("test-key", "empty-data", "application/octet-stream");
-        Assert.assertTrue(IOUtils.toString(response).contains(inputText));
+        Assertions.assertTrue(IOUtils.toString(response).contains(inputText));
     }
 
     @Test
@@ -41,7 +41,7 @@ public class ManageErrorTests {
         V1Connector connector = createV1ConnectorStub(new BasicStatusLine(HTTP_11, 500, "Internal Server Error"),
             inputText.getBytes(StandardCharsets.UTF_8), "text/plain");
         Reader response = connector.sendData("test-key", "empty-data", "application/octet-stream");
-        Assert.assertTrue(IOUtils.toString(response).contains(inputText));
+        Assertions.assertTrue(IOUtils.toString(response).contains(inputText));
     }
 
     @SuppressWarnings("SameParameterValue")

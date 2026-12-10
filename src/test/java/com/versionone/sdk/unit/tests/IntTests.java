@@ -1,7 +1,9 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.DB;
 
@@ -10,27 +12,27 @@ public class IntTests {
 	private void ConstructAndTest (DB expected, Object o)
 	{
 		DB.Int b = new DB.Int(o);
-		Assert.assertEquals(expected, b);
+		Assertions.assertEquals(expected, b);
 	}
 
 	private void ConstructAndTest (int expected, DB.Int o)
 	{
-		Assert.assertEquals(expected, (Object)o.getValue());
+		Assertions.assertEquals(expected, (Object)o.getValue());
 	}
 	
 	private void ConstructAndTest(int expected, int o) {
 		DB.Int actual = new DB.Int(o);
-		Assert.assertEquals(expected, actual.intValue());
+		Assertions.assertEquals(expected, actual.intValue());
 	}
 	
 	private void ConstructAndTest(int expected, double d) {
 		DB.Int actual = new DB.Int(d);
-		Assert.assertEquals(expected, actual.intValue());		
+		Assertions.assertEquals(expected, actual.intValue());		
 	}
 	
 	private void ConstructAndTest(int expected, String s) {
 		DB.Int actual = new DB.Int(s);
-		Assert.assertEquals(expected, actual.intValue());		
+		Assertions.assertEquals(expected, actual.intValue());		
 	}
 
 	@Test public void ObjectNull () {ConstructAndTest(DB.Null, null);}
@@ -46,34 +48,36 @@ public class IntTests {
 
 	@Test public void IsNull ()
 	{
-		Assert.assertTrue("Null", new DB.Int().isNull());
-		Assert.assertFalse("Not Null", new DB.Int(11).isNull());
+		Assertions.assertTrue(new DB.Int().isNull(), "Null");
+		Assertions.assertFalse(new DB.Int(11).isNull(), "Not Null");
 	}
 
 	@Test public void ToInt32 ()
 	{
-		Assert.assertEquals(12, new DB.Int(12).longValue());
+		Assertions.assertEquals(12, new DB.Int(12).longValue());
 	}
 
-	@Test(expected=NullPointerException.class) 
+	@Test 
 	public void ToInt32Null ()
 	{
-		@SuppressWarnings("unused")
-		int i = new DB.Int().intValue();
+		assertThrows(NullPointerException.class, () -> {
+			@SuppressWarnings("unused")
+			int i = new DB.Int().intValue();
+		});
 	}
 
 	@Test public void toStringTest ()
 	{
-		Assert.assertEquals("Not Null", "13", new DB.Int(13).toString());
-		Assert.assertEquals("Null", "", new DB.Int().toString());
+		Assertions.assertEquals("13", new DB.Int(13).toString(), "Not Null");
+		Assertions.assertEquals("", new DB.Int().toString(), "Null");
 	}
 	
 	@Test public void Equality ()
 	{
-		Assert.assertTrue("1 == 1", new DB.Int(1).equals(new DB.Int(1)));
-		Assert.assertFalse("2 == 3", new DB.Int(2).equals(new DB.Int(3)));
-		Assert.assertTrue("Null == Null", new DB.Int().equals(new DB.Int()));
-		Assert.assertFalse("4 == Null", new DB.Int(4).equals(new DB.Int()));
-		Assert.assertFalse("Null == 5", new DB.Int().equals(new DB.Int(5)));
+		Assertions.assertTrue(new DB.Int(1).equals(new DB.Int(1)), "1 == 1");
+		Assertions.assertFalse(new DB.Int(2).equals(new DB.Int(3)), "2 == 3");
+		Assertions.assertTrue(new DB.Int().equals(new DB.Int()), "Null == Null");
+		Assertions.assertFalse(new DB.Int(4).equals(new DB.Int()), "4 == Null");
+		Assertions.assertFalse(new DB.Int().equals(new DB.Int(5)), "Null == 5");
 	}	
 }

@@ -1,11 +1,12 @@
 package com.versionone.sdk.integration.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.Oid;
 import com.versionone.apiclient.Asset;
@@ -21,7 +22,7 @@ public class UpdateAssets {
 	private static IServices _services;
 	private static Oid _projectId;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.out.println("Running update assets integration tests...");
 		_services = APIClientIntegrationTestSuiteIT.get_services();
@@ -134,7 +135,7 @@ public class UpdateAssets {
         assertNotNull(story);
         Object actuals[] = story.getAttribute(taggedWithAttribute).getValues();
         assertEquals(3, actuals.length);
-        assertEquals(tags, actuals);
+        assertArrayEquals(tags, actuals);
 
         story.addAttributeValue(taggedWithAttribute, "Tag 4");
         story.addAttributeValue(taggedWithAttribute, "Tag 5");
@@ -152,6 +153,6 @@ public class UpdateAssets {
         Object expected[] = new Object[] {"Tag 3", "Tag 4", "Tag 5"};
         actuals = story.getAttribute(taggedWithAttribute).getValues();
         assertEquals(3, actuals.length);
-        assertEquals(expected, actuals);
+        assertArrayEquals(expected, actuals);
     }
 }

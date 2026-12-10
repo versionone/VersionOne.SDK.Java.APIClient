@@ -1,7 +1,7 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.V1Configuration;
 import com.versionone.apiclient.exceptions.APIException;
@@ -16,9 +16,9 @@ public class ConfigurationTests {
                                 IV1Configuration.TrackingLevel expectedDefectLevel) throws ConnectionException, APIException {
         V1Configuration testSubject = new V1Configuration(new ResponseConnector.XMLResponseConnector(
                 TEST_DATA, "config.v1/" + testName, "V1ConfigurationTester"));
-        Assert.assertEquals(exepectedTracking, testSubject.isEffortTracking());
-        Assert.assertEquals(exepectedStoryLevel, testSubject.getStoryTrackingLevel());
-        Assert.assertEquals(expectedDefectLevel, testSubject.getDefectTrackingLevel());
+        Assertions.assertEquals(exepectedTracking, testSubject.isEffortTracking());
+        Assertions.assertEquals(exepectedStoryLevel, testSubject.getStoryTrackingLevel());
+        Assertions.assertEquals(expectedDefectLevel, testSubject.getDefectTrackingLevel());
     }
 
     @Test

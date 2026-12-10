@@ -1,10 +1,9 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.runner.RunWith;
-import org.junit.runners.Suite;
-import org.junit.runners.Suite.SuiteClasses;
-@RunWith(value=Suite.class)
-@SuiteClasses(value={
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
+@Suite
+@SelectClasses({
 		QueryURLBuilderTests.class,
 		QueryFilterTests.class,
 		PagingTests.class,

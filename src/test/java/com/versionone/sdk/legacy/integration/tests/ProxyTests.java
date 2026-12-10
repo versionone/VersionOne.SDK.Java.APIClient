@@ -3,9 +3,9 @@ package com.versionone.sdk.legacy.integration.tests;
 import java.net.URI;
 import java.net.URISyntaxException;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.MetaModel;
 import com.versionone.apiclient.ProxyProvider;
@@ -21,7 +21,7 @@ import com.versionone.apiclient.interfaces.IMetaModel;
 import com.versionone.apiclient.interfaces.IServices;
 import com.versionone.apiclient.services.QueryResult;
 
-@Ignore("This test requires a proxy server.")
+@Disabled("This test requires a proxy server.")
 public class ProxyTests {
 
 	private final static String proxyAddress = "http://proxy:3128";
@@ -60,7 +60,7 @@ public class ProxyTests {
         Query scopeQuery = new Query(projectType);
         QueryResult result = services.retrieve(scopeQuery);
 
-        Assert.assertEquals(result.getAssets().length, resultWithProxy.getAssets().length);
+        Assertions.assertEquals(result.getAssets().length, resultWithProxy.getAssets().length);
 
 	}
 }

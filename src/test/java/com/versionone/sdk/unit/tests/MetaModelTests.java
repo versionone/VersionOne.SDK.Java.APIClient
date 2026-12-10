@@ -2,8 +2,8 @@ package com.versionone.sdk.unit.tests;
 
 import com.versionone.apiclient.Services;
 import com.versionone.apiclient.interfaces.IMetaModel;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.MetaModel;
 import com.versionone.apiclient.exceptions.MetaException;
@@ -28,25 +28,25 @@ public class MetaModelTests extends MetaTestBase {
 	@Test
 	public void VersionCheck() throws V1Exception
 	{
-		Assert.assertEquals(new Version("1.2.3.4"),((MetaModel)getMeta()).getVersion());
+		Assertions.assertEquals(new Version("1.2.3.4"),((MetaModel)getMeta()).getVersion());
 	}
 
 	@Test public void LoadedAssetTypes() throws MetaException
 	{
 		IAssetType type = getMeta().getAssetType("Story");
-		Assert.assertEquals("Story",type.getToken());
+		Assertions.assertEquals("Story",type.getToken());
 	}
 
 	@Test public void LoadedAttributes() throws V1Exception
 	{
 		IAttributeDefinition def = getMeta().getAttributeDefinition("Story.Name");
-		Assert.assertEquals("Story.Name",def.getToken());
-		Assert.assertEquals("Name",def.getName());
+		Assertions.assertEquals("Story.Name",def.getToken());
+		Assertions.assertEquals("Name",def.getName());
 	}
 
 	@Test public void LoadedOperations() throws MetaException
 	{
 		IOperation op = getMeta().getOperation("Story.Copy");
-		Assert.assertEquals("Story.Copy",op.getToken());
+		Assertions.assertEquals("Story.Copy",op.getToken());
 	}
 }
