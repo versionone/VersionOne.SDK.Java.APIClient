@@ -18,7 +18,6 @@ import java.util.Map;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.io.output.ByteArrayOutputStream;
 import org.apache.commons.lang3.ArrayUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.http.Header;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpHeaders;
@@ -193,7 +192,7 @@ public class V1Connector {
 		}
 
 		// Ensure that we have a forward slash at the end of the V1 instance URL.
-		if (!StringUtils.endsWith(instanceUrl, "/"))
+		if (!instanceUrl.endsWith("/"))
 			instanceUrl += "/";
 
 		// Validates the V1 instance URL, throws MalformedURLException exception when invalid.
@@ -466,7 +465,7 @@ public class V1Connector {
 		}
 		try {
 			httpResponse = httpclient.execute(httpPost);
-			resultStream = IOUtils.toString(httpResponse.getEntity().getContent());
+			resultStream = IOUtils.toString(httpResponse.getEntity().getContent(), StandardCharsets.UTF_8);
 		} catch (IOException ex) {
 			int code;
 			try {
@@ -491,13 +490,13 @@ public class V1Connector {
 
 		httpPost = setPostHeader(key, contentType);
 
-		if (data instanceof byte[]) {
-			newData = (byte[]) data;
+		if (data instanceof byte[] bytes) {
+			newData = bytes;
 			xmlPayload = new ByteArrayEntity((byte[]) newData);
 			httpPost.setEntity((HttpEntity) xmlPayload);
-		} else if (data instanceof String) {
+		} else if (data instanceof String string) {
 			try {
-				xmlPayload = new StringEntity((String) data,  StandardCharsets.UTF_8);
+				xmlPayload = new StringEntity(string,  StandardCharsets.UTF_8);
 			} catch (IllegalArgumentException e) {
 				e.printStackTrace();
 			}

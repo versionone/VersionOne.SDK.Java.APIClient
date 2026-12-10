@@ -47,8 +47,8 @@ class NTuple extends Tuple {
 	@Override
 	public boolean equals(Object obj) {
 		boolean rc = false;
-		if(null != obj && obj instanceof NTuple) {
-			rc = compareTo(this, (NTuple)obj);
+		if(null != obj && obj instanceof NTuple tuple) {
+			rc = compareTo(this, tuple);
 		}
 		return rc;
 	}

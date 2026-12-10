@@ -24,8 +24,7 @@ public class ValueStringizer {
     }
 
     private static String format(Object value) {
-        if(value instanceof Date) {
-            Date date = (Date) value;
+        if(value instanceof Date date) {
             Format dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
             return dateFormat.format(date);
         }

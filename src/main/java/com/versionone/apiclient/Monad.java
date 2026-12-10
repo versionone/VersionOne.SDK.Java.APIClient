@@ -23,8 +23,7 @@ class Monad extends Tuple {
 	public boolean equals(Object obj) {
 		boolean rc = false;
 
-		if (null != obj && obj instanceof Monad) {
-			Monad other = (Monad) obj;
+		if (null != obj && obj instanceof Monad other) {
 			rc = this.value.equals(other.value);
 		}
 

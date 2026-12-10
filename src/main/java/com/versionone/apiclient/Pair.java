@@ -26,8 +26,7 @@ class Pair extends Tuple {
 	@Override
 	public boolean equals(Object obj) {
 		boolean rc = false;
-		if (null != obj && obj instanceof Pair) {
-			Pair other = (Pair) obj;
+		if (null != obj && obj instanceof Pair other) {
 			rc = this._first.equals(other._first) && this._second.equals(other._second);
 		}
 		return rc;

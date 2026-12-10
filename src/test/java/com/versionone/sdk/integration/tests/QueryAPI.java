@@ -48,10 +48,12 @@ public class QueryAPI {
 	@Test
 	public void executeSingleYamlQueryTest() throws JSONException {
 
-		String yaml = "from: Story\n" +
-                     "select:\n" +
-                     "  - Name\n" +
-                     "  - Number\n";
+		String yaml = """
+                     from: Story
+                     select:
+                       - Name
+                       - Number
+                     """;
 
         String res = _services.executePassThroughQuery(yaml);
         assertNotNull(res);
@@ -102,14 +104,15 @@ public class QueryAPI {
       @Test
       public void executeMultipleYamlQueryTest() throws Exception{
 
-          String yaml = "  - from: Story\n" +
-                     "    select:\n" +
-                     "      - Name\n" +
-                     "    filter:\n" +
-                     "      - Name='StoryName'\n" +
-                     "  - from: Member\n" +
-                     "    select:\n" +
-                     "      - Name";
+          String yaml = """
+                       - from: Story
+                         select:
+                           - Name
+                         filter:
+                           - Name='StoryName'
+                       - from: Member
+                         select:
+                           - Name""";
 
 		String res = _services.executePassThroughQuery(yaml);
 		assertNotNull(res);
@@ -164,13 +167,15 @@ public class QueryAPI {
      @Test
      public void executeSubSelectYamlQueryTest() throws Exception{
     	 
-    	 String yaml = "  - from: Story\n" +
-                     "    select:\n" +
-                     "      - Name\n" +
-                     "      - from: Owners\n" +
-                     "        select:\n" +
-                     "          - Name\n" +
-                     "          - Nickname\n";
+    	 String yaml = """
+                       - from: Story
+                         select:
+                           - Name
+                           - from: Owners
+                             select:
+                               - Name
+                               - Nickname
+                     """;
 
         String res = _services.executePassThroughQuery(yaml);
       	JSONArray stories_arr = new JSONArray(res).getJSONArray(0);
@@ -225,14 +230,16 @@ public class QueryAPI {
     @Test
     public void executeGroupYamlQueryTest() throws Exception  {
 
-    	String yaml = "  - from: Story\n" +
-                     "    select:\n" +
-                     "      - Name\n" +
-                     "      - Number\n" +
-                     "    group:\n" +
-                     "      - from: Status\n" +
-                     "        select:\n" +
-                     "          - Name\n";
+    	String yaml = """
+                       - from: Story
+                         select:
+                           - Name
+                           - Number
+                         group:
+                           - from: Status
+                             select:
+                               - Name
+                     """;
 
 		String res = _services.executePassThroughQuery(yaml);
 		JSONArray groups_arr = new JSONArray(res).getJSONArray(0);
@@ -263,12 +270,13 @@ public class QueryAPI {
       @Test
       public void malformedYamlQueryTest() {
 
-    	  String yaml = "from: Story\n" +
-    			  "   select:\n" +
-                  "   Name\n" +
-                  "  - Estimate\n" +
-                  "filter:\n" +
-                  "- Name='StoryName'|Estimate>'0'";
+    	  String yaml = """
+			      from: Story
+			         select:
+			         Name
+			        - Estimate
+			      filter:
+			      - Name='StoryName'|Estimate>'0'""";
 
           String res = _services.executePassThroughQuery(yaml);
           assertTrue(res.contains("Server Error"));

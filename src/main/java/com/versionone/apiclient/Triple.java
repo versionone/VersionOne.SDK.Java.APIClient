@@ -30,9 +30,8 @@ class Triple extends Tuple {
 	@Override
 	public boolean equals(Object obj) {
 		boolean rc = false;
-		if(null != obj && obj instanceof Triple)
+		if(null != obj && obj instanceof Triple other)
 		{
-			Triple other = (Triple) obj;
 			rc = this._first.equals(other._first) && this._second.equals(other._second) && this._third.equals(other._third);
 		}
 		return rc;

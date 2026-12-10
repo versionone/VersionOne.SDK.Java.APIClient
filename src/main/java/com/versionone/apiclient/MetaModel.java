@@ -3,6 +3,7 @@ package com.versionone.apiclient;
 import java.io.IOException;
 import java.io.Reader;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -250,7 +251,7 @@ public class MetaModel implements IMetaModel {
 			reader = _connector.getData(token);
 			}else {
 				 _v1Connector.useMetaAPI();
-	                reader = _v1Connector.getData(URLEncoder.encode(token));
+	                reader = _v1Connector.getData(URLEncoder.encode(token, StandardCharsets.UTF_8));
 			}
 
 			rc = XMLHandler.buildDocument(reader, token);

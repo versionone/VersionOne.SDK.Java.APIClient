@@ -31,6 +31,7 @@ public class Oid {
 	 * @param moment - DB.Int
      * @deprecated use {@link #Oid(com.versionone.apiclient.interfaces.IAssetType, int, int)}
 	 */
+	@Deprecated
 	public Oid(IAssetType assetType, DB.Int id, DB.Int moment) {
 		if (assetType == null) {
 			throw new IllegalArgumentException("assetType");
@@ -52,6 +53,7 @@ public class Oid {
 	 * @param moment - DB.Int
      * @deprecated use {@link #Oid(com.versionone.apiclient.interfaces.IAssetType, int)}
 	 */
+	@Deprecated
 	public Oid(IAssetType assetType, int id, DB.Int moment) {
 		this(assetType, new DB.Int(id), moment);
 	}

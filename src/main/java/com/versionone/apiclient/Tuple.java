@@ -39,8 +39,8 @@ abstract class Tuple {
 	}
 
 	public static Tuple create(Object o1, Object o2) {
-		if ( o1 instanceof Tuple) {
-			return grow((Tuple)o1, o2);
+		if ( o1 instanceof Tuple tuple) {
+			return grow(tuple, o2);
 		}
 		return new Pair(o1,o2);
 	}

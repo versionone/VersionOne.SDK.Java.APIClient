@@ -1,12 +1,15 @@
 package com.versionone.apiclient.exceptions;
 
+import java.io.Serial;
+
 
 /**
  * Exception of attachment length
  */
 public class AttachmentLengthException extends V1Exception {
 
-    private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = 1L;
 
     /**
      * Creating exception object

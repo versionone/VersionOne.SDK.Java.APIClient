@@ -1,5 +1,6 @@
 package com.versionone.apiclient;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +11,7 @@ import com.versionone.apiclient.services.TextBuilder;
  * Attributes being selected in a Query
  */
 public class AttributeSelection extends ArrayList<IAttributeDefinition> {
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	public static AttributeSelection merge(List<IAttributeDefinition>... lists){

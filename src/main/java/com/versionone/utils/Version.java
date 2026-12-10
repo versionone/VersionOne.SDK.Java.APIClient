@@ -42,8 +42,7 @@ public class Version implements Comparable<Version>{
 	 */
 	@Override
 	public boolean equals(Object obj) {
-		if(obj != null && obj instanceof Version) {
-			Version o = (Version)obj;
+		if(obj != null && obj instanceof Version o) {
 			return _major == o._major &&
 			       _minor == o._minor &&
 			       _build == o._build &&

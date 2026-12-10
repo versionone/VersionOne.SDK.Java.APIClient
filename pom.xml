@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.versionone</groupId>
 	<artifactId>VersionOne.SDK.Java.APIClient</artifactId>
-	<version>21.3.0</version>
+	<version>21.4.0-SNAPSHOT</version>
 	<packaging>jar</packaging>
 
 	<name>VersionOne.SDK.Java.APIClient</name>
@@ -81,6 +81,8 @@
 		<org.json.version>20260814</org.json.version>
 		<junit.version>6.1.3</junit.version>
 		<wiremock.version>3.13.2</wiremock.version>
+		<!-- japicmp compares the public API with this released version -->
+		<api.baseline.version>21.3.0</api.baseline.version>
 		<server>central</server>
 	</properties>
 
@@ -290,6 +292,37 @@
 				</executions>
 			</plugin>
 			-->
+
+			<!-- Fail the build on a binary- or source-incompatible change to the public API -->
+			<plugin>
+				<groupId>com.github.siom79.japicmp</groupId>
+				<artifactId>japicmp-maven-plugin</artifactId>
+				<version>0.28.0</version>
+				<configuration>
+					<oldVersion>
+						<dependency>
+							<groupId>${project.groupId}</groupId>
+							<artifactId>${project.artifactId}</artifactId>
+							<version>${api.baseline.version}</version>
+							<type>jar</type>
+						</dependency>
+					</oldVersion>
+					<parameter>
+						<onlyModified>true</onlyModified>
+						<breakBuildOnBinaryIncompatibleModifications>true</breakBuildOnBinaryIncompatibleModifications>
+						<breakBuildOnSourceIncompatibleModifications>true</breakBuildOnSourceIncompatibleModifications>
+					</parameter>
+				</configuration>
+				<executions>
+					<execution>
+						<id>api-compatibility</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>cmp</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 
 			<!--GPG plug in for maven -->
 			<plugin>

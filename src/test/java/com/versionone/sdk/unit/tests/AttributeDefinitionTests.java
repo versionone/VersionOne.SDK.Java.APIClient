@@ -54,7 +54,7 @@ public class AttributeDefinitionTests extends MetaTestBase {
 	{
 		// get a Boolean Attribute
 		IAttributeDefinition attributeDef = getMeta().getAttributeDefinition("Note.Personal");
-		Boolean boolValue = new Boolean(true);
+		Boolean boolValue = Boolean.valueOf(true);
 		
 		// Coerce intrinsic value 
 		Object result = attributeDef.coerce(true);
