@@ -1,8 +1,8 @@
 package com.versionone.sdk.legacy.integration.tests;
 
-import org.junit.BeforeClass;
-import org.junit.runner.RunWith;
-import org.junit.runners.Suite;
+import org.junit.platform.suite.api.BeforeSuite;
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
 
 import com.versionone.DB.DateTime;
 import com.versionone.Oid;
@@ -15,8 +15,8 @@ import com.versionone.apiclient.interfaces.IMetaModel;
 import com.versionone.apiclient.interfaces.IServices;
 
 //NOTE: Add classes here to include in integration test run using Maven "verify" goal.
-@RunWith(Suite.class)
-@Suite.SuiteClasses({ 
+@Suite
+@SelectClasses({ 
 	ConnectorsTests.class,
 	ConnectorTests.class, 
 	AssetTests.class, 
@@ -38,7 +38,7 @@ public class APIClientLegacyIntegrationTestSuiteIT {
 	private static EnvironmentContext _context;
 
 	
-	@BeforeClass
+	@BeforeSuite
 	public static void beforeRun() throws Exception {
 		_config = new APIConfiguration();
 		createTestSuite();

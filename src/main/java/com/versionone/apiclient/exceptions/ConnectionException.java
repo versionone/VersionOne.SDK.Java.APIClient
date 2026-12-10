@@ -1,11 +1,14 @@
 package com.versionone.apiclient.exceptions;
 
+import java.io.Serial;
+
 
 /**
  * Exception thrown for connection errors
  */
 public class ConnectionException extends V1Exception {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private int _responseCode;
 

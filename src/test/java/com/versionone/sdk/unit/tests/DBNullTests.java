@@ -1,7 +1,7 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.DB;
 
@@ -11,30 +11,30 @@ public class DBNullTests {
 	@Test
 	public void SameAsDBNullValue ()
 	{
-		Assert.assertSame(DB.Null, DB.Null);
+		Assertions.assertSame(DB.Null, DB.Null);
 	}
 
 	@Test
 	public void SameHashCode ()
 	{
-		Assert.assertEquals(DB.Null.hashCode(), DB.Null.hashCode());
+		Assertions.assertEquals(DB.Null.hashCode(), DB.Null.hashCode());
 	}
 
 	@Test
 	public void Equality()
 	{
-		Assert.assertTrue(DB.Null.equals(null));
-		Assert.assertTrue(DB.Null.equals(DB.Null));
+		Assertions.assertTrue(DB.Null.equals(null));
+		Assertions.assertTrue(DB.Null.equals(DB.Null));
 	}
 
 	@Test
 	public void GetValue() {
-		Assert.assertEquals(null, DB.Null.getValue());
-		Assert.assertNull(DB.Null.getValue());
+		Assertions.assertEquals(null, DB.Null.getValue());
+		Assertions.assertNull(DB.Null.getValue());
 	}
 	
 	@Test
 	public void String() {
-		Assert.assertEquals("", DB.Null.toString());
+		Assertions.assertEquals("", DB.Null.toString());
 	}
 }

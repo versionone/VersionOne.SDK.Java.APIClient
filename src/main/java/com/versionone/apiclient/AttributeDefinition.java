@@ -91,8 +91,8 @@ class AttributeDefinition implements IAttributeDefinition {
 			case Duration:
 				if (value == null || value instanceof Duration)
 					return value;
-				if(value instanceof Integer)
-					return new Duration(((Integer)value).intValue(), Duration.Unit.Days);
+				if(value instanceof Integer integer)
+					return new Duration(integer.intValue(), Duration.Unit.Days);
 				return Duration.parse((String) value);
 			case Text:
 			case LongText:
@@ -129,11 +129,11 @@ class AttributeDefinition implements IAttributeDefinition {
 		if ( value instanceof AssetState ) {
 			return value;
 		}
-		if ( value instanceof Enum) {
-			return ((Enum)value).ordinal();
+		if ( value instanceof Enum enum1) {
+			return enum1.ordinal();
 		}
-		if (value instanceof Byte) {
-			int intValue = ((Byte)value).intValue();
+		if (value instanceof Byte byte1) {
+			int intValue = byte1.intValue();
 			if(AssetState.isDefined(intValue))
 				return AssetState.valueOf(intValue);
 			return intValue;
@@ -149,23 +149,23 @@ class AttributeDefinition implements IAttributeDefinition {
 		if(null == value ) {
 			return Oid.Null;
 		}
-		if(value instanceof Oid) {
-			return (Oid) value;
+		if(value instanceof Oid oid) {
+			return oid;
 		}
-		if ( value instanceof String ) {
-				return Oid.fromToken((String)value, meta);
+		if ( value instanceof String string ) {
+				return Oid.fromToken(string, meta);
 		}
-		if ( value instanceof Integer ) {
-			return new Oid(getRelatedAsset(), new DB.Int(((Integer)value).intValue()), null);
+		if ( value instanceof Integer integer ) {
+			return new Oid(getRelatedAsset(), new DB.Int(integer.intValue()), null);
 		}
 		throw new OidException("Object is not convertible to an OID", value.toString());
 	}
 
 	private IAssetType coerceAssetType(Object value) throws MetaException {
-		if (value instanceof IAssetType)
-			return (IAssetType)value;
-		if (value instanceof String)
-			return meta.getAssetType((String)value);
+		if (value instanceof IAssetType type)
+			return type;
+		if (value instanceof String string)
+			return meta.getAssetType(string);
 		throw new MetaException("Object is not convertible to an AssetType", value.toString());
 	}
 

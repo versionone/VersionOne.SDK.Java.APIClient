@@ -1,13 +1,14 @@
 package com.versionone.sdk.unit.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
-
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.versionone.Duration;
+
+import org.junit.jupiter.api.Test;
 
 public class DurationTests {
 
@@ -18,11 +19,13 @@ public class DurationTests {
 		assertEquals(Duration.Unit.Days, d.getUnits());
 	}
 	
-	@Test(expected=IllegalArgumentException.class) 
+	@Test 
 	public void CannotHaveNegativeDuration ()
 	{
-		Duration d = new Duration(-3, Duration.Unit.Days);
-		assertNull(d);
+		assertThrows(IllegalArgumentException.class, () -> {
+			Duration d = new Duration(-3, Duration.Unit.Days);
+			assertNull(d);
+		});
 	}
 
 	@Test public void DaysToString ()
@@ -46,37 +49,41 @@ public class DurationTests {
 	@Test public void ParseDays ()
 	{
 		Duration d = Duration.parse("10 Days");
-		assertEquals("Amount", 10, d.getAmount());
-		assertEquals("Units", Duration.Unit.Days, d.getUnits());
+		assertEquals(10, d.getAmount(), "Amount");
+		assertEquals(Duration.Unit.Days, d.getUnits(), "Units");
 	}
 
 	@Test public void ParseWeeks ()
 	{
 		Duration d = Duration.parse("10 Weeks");
-		assertEquals("Amount", 10, d.getAmount());
-		assertEquals("Units", Duration.Unit.Weeks, d.getUnits());
+		assertEquals(10, d.getAmount(), "Amount");
+		assertEquals(Duration.Unit.Weeks, d.getUnits(), "Units");
 	}
 
 	@Test public void ParseMonths ()
 	{
 		Duration d = Duration.parse("10 Months");
-		assertEquals("Amount", 10, d.getAmount());
-		assertEquals("Units", Duration.Unit.Months, d.getUnits());
+		assertEquals(10, d.getAmount(), "Amount");
+		assertEquals(Duration.Unit.Months, d.getUnits(), "Units");
 	}
 
 	
-	@Test(expected=IllegalArgumentException.class) 
+	@Test 
 	public void ParseBadAmount ()
 	{
-		@SuppressWarnings("unused")
-		Duration d = Duration.parse("1x0 Months");
+		assertThrows(IllegalArgumentException.class, () -> {
+			@SuppressWarnings("unused")
+			Duration d = Duration.parse("1x0 Months");
+		});
 	}
 
-	@Test(expected=IllegalArgumentException.class)
+	@Test
 	public void ParseBadUnit ()
 	{
-		@SuppressWarnings("unused")
-		Duration d = Duration.parse("10 Moons");
+		assertThrows(IllegalArgumentException.class, () -> {
+			@SuppressWarnings("unused")
+			Duration d = Duration.parse("10 Moons");
+		});
 	}
 
 	@Test public void ParseNull ()

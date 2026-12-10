@@ -32,8 +32,7 @@ class Quadruple extends Tuple {
 	@Override
 	public boolean equals(Object obj) {
 		boolean rc = false;
-		if(null != obj && obj instanceof Quadruple) {
-			Quadruple other = (Quadruple) obj;
+		if(null != obj && obj instanceof Quadruple other) {
 			rc = this._first.equals(other._first) && this._second.equals(other._second) && this._third.equals(other._third) && this._fourth.equals(other._fourth);			
 		}
 		return rc;

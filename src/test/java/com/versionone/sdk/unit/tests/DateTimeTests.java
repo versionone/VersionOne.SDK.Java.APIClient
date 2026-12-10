@@ -1,15 +1,15 @@
 package com.versionone.sdk.unit.tests;
 
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.DB;
 import com.versionone.Duration;
@@ -19,7 +19,7 @@ public class DateTimeTests {
 	private Date _notnow;
 	private final SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 
-	@Before
+	@BeforeEach
 	public void Setup () {
 		_now = Calendar.getInstance().getTime();
 		_notnow = new Date(_now.getTime() + 1001);
@@ -27,11 +27,11 @@ public class DateTimeTests {
 
 	private void ConstructAndTest (DB expected, Object o) throws Exception {
 		DB.DateTime b = new DB.DateTime(o);
-		Assert.assertEquals(expected, b);
+		Assertions.assertEquals(expected, b);
 	}
 
 	private void ConstructAndTest(Date expected, DB.DateTime o) {
-		Assert.assertEquals(expected, o.getValue());
+		Assertions.assertEquals(expected, o.getValue());
 	}
 
 	private void ConstructAndTest(Date d1, Date d2) {
@@ -39,7 +39,7 @@ public class DateTimeTests {
 		DB.DateTime dt1 = new DB.DateTime(d1);
 		@SuppressWarnings("unused")
 		DB.DateTime dt2 = new DB.DateTime(d2);
-		Assert.assertEquals(d1, d2);
+		Assertions.assertEquals(d1, d2);
 	}
 
 	@Test
@@ -72,76 +72,76 @@ public class DateTimeTests {
 
 	private void ConstructAndTest(Date date, String string) throws Exception {
 		DB.DateTime testMe = new DB.DateTime(string);
-		Assert.assertEquals(date, testMe.getValue());
+		Assertions.assertEquals(date, testMe.getValue());
 
 	}
 
 	@Test
 	public void IsNull () {
-		Assert.assertTrue("Null", new DB.DateTime().isNull());
-		Assert.assertFalse("Not Null", new DB.DateTime(_now).isNull());
+		Assertions.assertTrue(new DB.DateTime().isNull(), "Null");
+		Assertions.assertFalse(new DB.DateTime(_now).isNull(), "Not Null");
 	}
 
 	@Test
 	public void ToDateTime () {
-		Assert.assertEquals(_now, new DB.DateTime(_now).getValue());
+		Assertions.assertEquals(_now, new DB.DateTime(_now).getValue());
 	}
 
 	@Test
 	public void ToDateTimeNull () {
 		Date d = (Date) new DB.DateTime().getValue();
-		Assert.assertNull(d);
+		Assertions.assertNull(d);
 	}
 
 	@Test
 	public void ToStringTest () {
-		Assert.assertEquals("Not Null", format.format(_now), new DB.DateTime(_now).toString());
-		Assert.assertEquals("Null", "", new DB.DateTime().toString());
+		Assertions.assertEquals(format.format(_now), new DB.DateTime(_now).toString(), "Not Null");
+		Assertions.assertEquals("", new DB.DateTime().toString(), "Null");
 	}
 
 	@Test
 	public void ImplicitFromDBNull () {
 		DB.DateTime a = new DB.DateTime();
 		DB.DateTime b = null;
-		Assert.assertTrue(a.equals(b));
+		Assertions.assertTrue(a.equals(b));
 	}
 
 	@Test
 	public void testFromStringNoTime() {
 		DB.DateTime testMe = new DB.DateTime("2007-10-29");
-		Assert.assertNotNull(testMe);
+		Assertions.assertNotNull(testMe);
 
 		GregorianCalendar calendar = new GregorianCalendar(2007, 9, 29, 0, 0, 0);
 //        calendar.setTimeZone(TimeZone.getTimeZone("UTC"));
 		Date expectedDate = calendar.getTime();
-		Assert.assertEquals(expectedDate, testMe.getValue());
+		Assertions.assertEquals(expectedDate, testMe.getValue());
 	}
 
 	@Test
 	public void ExplicitToDateTime () {
 		Date b = new DB.DateTime(_now).getValue();
-		Assert.assertEquals(_now, b);
+		Assertions.assertEquals(_now, b);
 	}
 
 	@Test
 	public void ImplicitToString () {
 		String b = new DB.DateTime(_now).toString();
-		Assert.assertEquals(format.format(_now), b);
+		Assertions.assertEquals(format.format(_now), b);
 	}
 
 	@Test
 	public void ImplicitToStringNull () {
 		String b = new DB.DateTime().toString();
-		Assert.assertEquals("", b);
+		Assertions.assertEquals("", b);
 	}
 
 	@Test
 	public void Equality () {
-		Assert.assertTrue("now == now", new DB.DateTime(_now).equals(new DB.DateTime(_now)));
-		Assert.assertFalse("now == not now", new DB.DateTime(_now).equals(new DB.DateTime(_notnow)));
-		Assert.assertTrue("Null == Null", new DB.DateTime().equals(new DB.DateTime()));
-		Assert.assertFalse("now == null", new DB.DateTime(_now).equals(new DB.DateTime()));
-		Assert.assertFalse("null == now", new DB.DateTime().equals(new DB.DateTime(_now)));
+		Assertions.assertTrue(new DB.DateTime(_now).equals(new DB.DateTime(_now)), "now == now");
+		Assertions.assertFalse(new DB.DateTime(_now).equals(new DB.DateTime(_notnow)), "now == not now");
+		Assertions.assertTrue(new DB.DateTime().equals(new DB.DateTime()), "Null == Null");
+		Assertions.assertFalse(new DB.DateTime(_now).equals(new DB.DateTime()), "now == null");
+		Assertions.assertFalse(new DB.DateTime().equals(new DB.DateTime(_now)), "null == now");
 	}
 
     private final int MONTH_LENGTH[] = {31,28,31,30,31,30,31,31,30,31,30,31};
@@ -161,12 +161,12 @@ public class DateTimeTests {
 	    calendar.add(Calendar.DAY_OF_MONTH, numberOfDays);
 	    date2 = new DB.DateTime(calendar.getTime());
 	    duration = date1.subtract(date2);
-	    Assert.assertEquals("10 Days between dates", numberOfDays, duration.getDays());
+	    Assertions.assertEquals(numberOfDays, duration.getDays(), "10 Days between dates");
 
 	    calendar.add(Calendar.DAY_OF_MONTH, numberOfDays * 10);
 	    date2 = new DB.DateTime(calendar.getTime());
 	    duration = date1.subtract(date2);
-	    Assert.assertEquals("many days between dates", (numberOfDays + numberOfDays * 10), duration.getDays());
+	    Assertions.assertEquals((numberOfDays + numberOfDays * 10), duration.getDays(), "many days between dates");
 
 	    calendar.setTime(_now);
 	    int summOfDays = 0;
@@ -183,14 +183,14 @@ public class DateTimeTests {
 	    }
 	    date2 = new DB.DateTime(calendar.getTime());
 	    duration = date1.subtract(date2);
-	    Assert.assertEquals(numberOfMonth+" month between dates", summOfDays, duration.getDays());
+	    Assertions.assertEquals(summOfDays, duration.getDays(), numberOfMonth+" month between dates");
 
         date2 = new DB.DateTime(null);
         try{
             date1.subtract(date2);
             fail("No IllegalStateException when one of the date has value null");
         } catch (IllegalStateException ex) {
-            Assert.assertEquals("Exception message", exceptionMessage, ex.getMessage());
+            Assertions.assertEquals(exceptionMessage, ex.getMessage(), "Exception message");
         }
 	}
 

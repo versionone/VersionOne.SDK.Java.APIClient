@@ -4,9 +4,9 @@ import java.io.StringWriter;
 import java.util.Calendar;
 import java.util.Date;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.Oid;
 import com.versionone.apiclient.Asset;
@@ -17,7 +17,7 @@ import com.versionone.apiclient.interfaces.IAttributeDefinition.AttributeType;
 public class XmlApiWriterTests {
 
 	@Test
-	@Ignore
+	@Disabled
 	public void testWriteAssetCreate() throws Exception {
 		MockAssetType assetType = new MockAssetType("Scope"); 
 		MockAttributeDefinition nameDefinition = new MockAttributeDefinition("Name", AttributeType.Text);
@@ -44,7 +44,7 @@ public class XmlApiWriterTests {
 			data = data.substring(data.indexOf("?>")+2);
 		}
 		
-		Assert.assertEquals(expected, data);		
+		Assertions.assertEquals(expected, data);		
 	}
 	
 	@Test
@@ -63,7 +63,7 @@ public class XmlApiWriterTests {
 		if(data.startsWith("<?xml")) {
 			data = data.substring(data.indexOf("?>")+2);
 		}
-		Assert.assertEquals(expected, data);				
+		Assertions.assertEquals(expected, data);				
 	}
 
 	private Date createDate() {

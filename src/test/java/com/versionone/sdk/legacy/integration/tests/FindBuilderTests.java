@@ -1,10 +1,10 @@
 package com.versionone.sdk.legacy.integration.tests;
 
-import junit.framework.Assert;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.AttributeSelection;
 import com.versionone.apiclient.EnvironmentContext;
@@ -20,13 +20,13 @@ public class FindBuilderTests {
     private FindBuilder _target;
     private EnvironmentContext _context;
 
-    @Before
+    @BeforeEach
     public void setup() throws Exception {
         _target = new FindBuilder();
         _context = new EnvironmentContext();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         _context = null;
         _target = null;
@@ -40,7 +40,7 @@ public class FindBuilderTests {
         _target.build(new Query(assetType), new BuildResult());
         BuildResult result = new BuildResult();
         _target.build(new Query(assetType), result);
-        Assert.assertEquals(0, result.getQueryParameterCount());
+        assertEquals(0, result.getQueryParameterCount());
     }
 
     @Test
@@ -55,8 +55,8 @@ public class FindBuilderTests {
         query.setFind(new QueryFind("admin", selection));
         BuildResult result = new BuildResult();
         _target.build(query, result);
-        Assert.assertEquals(2, result.getQueryParameterCount()); //one part for find, one part for findin
-        Assert.assertEquals("?find=admin&findin=Member.Username", result.toUrl());
+        assertEquals(2, result.getQueryParameterCount()); //one part for find, one part for findin
+        assertEquals("?find=admin&findin=Member.Username", result.toUrl());
     }
 
     @Test
@@ -71,8 +71,8 @@ public class FindBuilderTests {
         query.setFind(new QueryFind("admin@mydomain.com", selection));  //make sure ampersand get url encoded
         BuildResult result = new BuildResult();
         _target.build(query, result);
-        Assert.assertEquals(2, result.getQueryParameterCount()); //one part for find, one part for findin
-        Assert.assertEquals("?find=admin%40mydomain.com&findin=Member.Username", result.toUrl());
+        assertEquals(2, result.getQueryParameterCount()); //one part for find, one part for findin
+        assertEquals("?find=admin%40mydomain.com&findin=Member.Username", result.toUrl());
     }
 
 }

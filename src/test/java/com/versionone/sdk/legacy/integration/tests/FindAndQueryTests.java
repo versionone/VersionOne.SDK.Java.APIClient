@@ -5,10 +5,10 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.LinkedList;
 
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.Oid;
 import com.versionone.apiclient.Asset;
@@ -45,7 +45,7 @@ public class FindAndQueryTests {
 	private static Collection<IAttributeDefinition> attributesToQuery;
 
 
-	@BeforeClass
+	@BeforeAll
 	public static void beforeClass() {
 
 		metaModel = APIClientLegacyIntegrationTestSuiteIT.get_metaModel();
@@ -71,9 +71,9 @@ public class FindAndQueryTests {
 			query.getSelection().add(nameAttribute);
 			QueryResult result = services.retrieve(query);
 
-			Assert.assertNotNull(result.getAssets());
+			Assertions.assertNotNull(result.getAssets());
 
-			Assert.assertEquals("1 asset", 1, result.getAssets().length);
+			Assertions.assertEquals(1, result.getAssets().length, "1 asset");
 	}
 
 	// Query for multiple assets
@@ -89,14 +89,14 @@ public class FindAndQueryTests {
 
 	    QueryResult result = services.retrieve(query);
 
-	      Assert.assertNotNull(result.getAssets());
+	      Assertions.assertNotNull(result.getAssets());
 
-	      Assert.assertTrue(result.getAssets().length > 1);
+	      Assertions.assertTrue(result.getAssets().length > 1);
 	}
 	
 	// Filter query // Find query
 	@Test
-	@Ignore
+	@Disabled
 	public void testFindInAQuery() throws Exception {
 
 		Asset newStoryUrgent = createDisposableStory();// services.createNew(storyType, APIClientIntegrationTestSuiteIT.get_projectId());
@@ -122,7 +122,7 @@ public class FindAndQueryTests {
 		QueryResult result = services.retrieve(query);
 		Asset urgentStory = result.getAssets()[0];
 		
-		Assert.assertEquals("FindAndQueryTest: Find in a Query - Urgent story", urgentStory.getAttribute(nameAttribute).getValue().toString());
+		Assertions.assertEquals("FindAndQueryTest: Find in a Query - Urgent story", urgentStory.getAttribute(nameAttribute).getValue().toString());
 	}
 
 	// Sort query
@@ -153,13 +153,13 @@ public class FindAndQueryTests {
 		
 		Asset first_story = result.getAssets()[0];
 		
-		Assert.assertEquals("1AA-Story", first_story.getAttribute(nameAttribute).getValue().toString());
+		Assertions.assertEquals("1AA-Story", first_story.getAttribute(nameAttribute).getValue().toString());
 		
 	}	
 
 	//asof
 	@Test
-	@Ignore
+	@Disabled
 	public void testAsof() throws Exception {
 		Asset storyAsset = createDisposableStory();
 		storyAsset.setAttributeValue(nameDef, "Test Asof");
@@ -182,7 +182,7 @@ public class FindAndQueryTests {
 		
 	//	Assert.assertNotNull(result);
 		
-		Assert.assertEquals("Test Asof", result.getAssets()[0].getAttribute(nameAttribute).getValue().toString());
+		Assertions.assertEquals("Test Asof", result.getAssets()[0].getAttribute(nameAttribute).getValue().toString());
 
 	}	
 	
@@ -195,18 +195,18 @@ public class FindAndQueryTests {
 
 		storyAsset = getAssetsByOid(storyAsset.getOid().getMomentless(), attributesToQuery)[0];
 		Object moment = storyAsset.getAttribute(momentDef).getValue();
-		Assert.assertEquals(storyAsset.getAttribute(nameDef).getValue(), InitialStoryName);
+		Assertions.assertEquals(storyAsset.getAttribute(nameDef).getValue(), InitialStoryName);
 
 		storyAsset.setAttributeValue(nameDef, ChangedStoryName);
 		services.save(storyAsset);
 
 		storyAsset = getAssetsByOid(storyAsset.getOid().getMomentless(), attributesToQuery)[0];
-		Assert.assertEquals(storyAsset.getAttribute(nameDef).getValue(), ChangedStoryName);
+		Assertions.assertEquals(storyAsset.getAttribute(nameDef).getValue(), ChangedStoryName);
 
 		FilterTerm filter = new FilterTerm(momentDef);
 		filter.equal(moment);
 		storyAsset = getAssetsByOid(storyAsset.getOid().getMomentless(), attributesToQuery, filter, false)[0];
-		Assert.assertEquals(storyAsset.getAttribute(nameDef).getValue(), ChangedStoryName);
+		Assertions.assertEquals(storyAsset.getAttribute(nameDef).getValue(), ChangedStoryName);
 	}
 
 	//query History
@@ -219,18 +219,18 @@ public class FindAndQueryTests {
 
 		storyAsset = getAssetsByOid(storyAsset.getOid().getMomentless(), attributesToQuery)[0];
 		Object moment = storyAsset.getAttribute(momentDef).getValue();
-		Assert.assertEquals(storyAsset.getAttribute(nameDef).getValue(), InitialStoryName);
+		Assertions.assertEquals(storyAsset.getAttribute(nameDef).getValue(), InitialStoryName);
 
 		storyAsset.setAttributeValue(nameDef, ChangedStoryName);
 		services.save(storyAsset);
 
 		storyAsset = getAssetsByOid(storyAsset.getOid().getMomentless(), attributesToQuery)[0];
-		Assert.assertEquals(storyAsset.getAttribute(nameDef).getValue(), ChangedStoryName);
+		Assertions.assertEquals(storyAsset.getAttribute(nameDef).getValue(), ChangedStoryName);
 
 		FilterTerm filter = new FilterTerm(momentDef);
 		filter.equal(moment);
 		storyAsset = getAssetsByOid(storyAsset.getOid().getMomentless(), attributesToQuery, filter, true)[0];
-		Assert.assertEquals(storyAsset.getAttribute(nameDef).getValue(), InitialStoryName);
+		Assertions.assertEquals(storyAsset.getAttribute(nameDef).getValue(), InitialStoryName);
 	}
 
 	@Test
@@ -255,18 +255,18 @@ public class FindAndQueryTests {
 		FilterTerm filter = new FilterTerm(momentDef);
 		filter.greaterOrEqual(moment1);
 		Asset[] assets = getAssetsByOid(storyAsset.getOid().getMomentless(), attributesToQuery, filter, true);
-		Assert.assertEquals(3, assets.length);
-		Assert.assertTrue(nameMatch(InitialStoryName, assets));
-		Assert.assertTrue(nameMatch(ChangedStoryName, assets));
-		Assert.assertTrue(nameMatch(FinalStoryName, assets));
+		Assertions.assertEquals(3, assets.length);
+		Assertions.assertTrue(nameMatch(InitialStoryName, assets));
+		Assertions.assertTrue(nameMatch(ChangedStoryName, assets));
+		Assertions.assertTrue(nameMatch(FinalStoryName, assets));
 
 		filter = new FilterTerm(momentDef);
 		filter.greater(moment1);
 		assets = getAssetsByOid(storyAsset.getOid().getMomentless(), attributesToQuery, filter, true);
-		Assert.assertEquals(2, assets.length);
-		Assert.assertFalse(nameMatch(InitialStoryName, assets));
-		Assert.assertTrue(nameMatch(ChangedStoryName, assets));
-		Assert.assertTrue(nameMatch(FinalStoryName, assets));
+		Assertions.assertEquals(2, assets.length);
+		Assertions.assertFalse(nameMatch(InitialStoryName, assets));
+		Assertions.assertTrue(nameMatch(ChangedStoryName, assets));
+		Assertions.assertTrue(nameMatch(FinalStoryName, assets));
 
 		FilterTerm lessFilter = new FilterTerm(momentDef);
 		lessFilter.less(moment3);
@@ -274,10 +274,10 @@ public class FindAndQueryTests {
 		greaterFilter.greater(moment1);
 		GroupFilterTerm groupFilter = new AndFilterTerm(lessFilter, greaterFilter);
 		assets = getAssetsByOid(storyAsset.getOid().getMomentless(), attributesToQuery, groupFilter, true);
-		Assert.assertEquals(1, assets.length);
-		Assert.assertFalse(nameMatch(InitialStoryName, assets));
-		Assert.assertTrue(nameMatch(ChangedStoryName, assets));
-		Assert.assertFalse(nameMatch(FinalStoryName, assets));
+		Assertions.assertEquals(1, assets.length);
+		Assertions.assertFalse(nameMatch(InitialStoryName, assets));
+		Assertions.assertTrue(nameMatch(ChangedStoryName, assets));
+		Assertions.assertFalse(nameMatch(FinalStoryName, assets));
 	}
 
 //	Paging
@@ -305,13 +305,13 @@ public class FindAndQueryTests {
         query.getSelection().add(estimateAttribute);
         QueryResult result = services.retrieve(query);
         
-        Assert.assertTrue(result.getAssets().length > 2 );
+        Assertions.assertTrue(result.getAssets().length > 2 );
        
         query.getPaging().setPageSize(2);
         query.getPaging().setStart(0);
         result = services.retrieve(query);
     
-        Assert.assertTrue(result.getAssets().length == 2 );
+        Assertions.assertTrue(result.getAssets().length == 2 );
 	}
 	
 	

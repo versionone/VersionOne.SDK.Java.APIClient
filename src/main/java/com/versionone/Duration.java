@@ -135,8 +135,7 @@ public class Duration {
 	@Override
 	public boolean equals(Object obj) {
 		boolean rc = false;
-		if ((obj != null) && (obj instanceof Duration)) {
-			Duration other = (Duration) obj;
+		if ((obj != null) && (obj instanceof Duration other)) {
 			rc = (_amount == other.getAmount()) && (_units == other.getUnits());
 		}
 		return rc;

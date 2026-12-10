@@ -1,11 +1,14 @@
 package com.versionone.apiclient.exceptions;
 
+import java.io.Serial;
+
 
 /**
  * Exception thrown when the API encounters a problem related to Object Identifiers 
  */
 public class OidException extends V1Exception {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/**

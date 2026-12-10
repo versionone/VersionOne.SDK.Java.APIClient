@@ -1,7 +1,7 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.exceptions.MetaException;
 import com.versionone.apiclient.exceptions.V1Exception;
@@ -19,17 +19,17 @@ public class OperationTests extends MetaTestBase {
 		try {
 			getMeta().getOperation("Story.DoNothing");
 		} catch (MetaException e) {
-			Assert.assertEquals("Unknown Operation: Story.DoNothing", e.getMessage());
+			Assertions.assertEquals("Unknown Operation: Story.DoNothing", e.getMessage());
 		}
 	}
 
 	@Test
 	public void BaseAssetDelete() throws V1Exception {
 		IOperation op = getMeta().getOperation("BaseAsset.Delete");
-		Assert.assertEquals("BaseAsset", op.getAssetType().getToken());
-		Assert.assertEquals("BaseAsset.Delete", op.getToken());
-		Assert.assertEquals("Delete", op.getName());
-		Assert.assertEquals("BaseAsset.IsDeletable", op.getValidatorAttribute().getToken());
+		Assertions.assertEquals("BaseAsset", op.getAssetType().getToken());
+		Assertions.assertEquals("BaseAsset.Delete", op.getToken());
+		Assertions.assertEquals("Delete", op.getName());
+		Assertions.assertEquals("BaseAsset.IsDeletable", op.getValidatorAttribute().getToken());
 	}
 
 	@Test
@@ -37,19 +37,19 @@ public class OperationTests extends MetaTestBase {
 		getMeta().getAssetType("List");
 		IOperation op = getMeta().getOperation("List.Delete");
 
-		Assert.assertEquals("List", op.getAssetType().getToken());
-		Assert.assertEquals("List.Delete", op.getToken());
-		Assert.assertEquals("Delete", op.getName());
-		Assert.assertEquals("List.IsDeletable", op.getValidatorAttribute().getToken());
+		Assertions.assertEquals("List", op.getAssetType().getToken());
+		Assertions.assertEquals("List.Delete", op.getToken());
+		Assertions.assertEquals("Delete", op.getName());
+		Assertions.assertEquals("List.IsDeletable", op.getValidatorAttribute().getToken());
 	}
 
 	@Test
 	public void MetaModelLookupOperation() throws V1Exception {
 		IOperation op = getMeta().getOperation("MyType.Delete");
 
-		Assert.assertEquals("MyType", op.getAssetType().getToken());
-		Assert.assertEquals("MyType.Delete", op.getToken());
-		Assert.assertEquals("Delete", op.getName());
-		Assert.assertNull(op.getValidatorAttribute());
+		Assertions.assertEquals("MyType", op.getAssetType().getToken());
+		Assertions.assertEquals("MyType.Delete", op.getToken());
+		Assertions.assertEquals("Delete", op.getName());
+		Assertions.assertNull(op.getValidatorAttribute());
 	}
 }

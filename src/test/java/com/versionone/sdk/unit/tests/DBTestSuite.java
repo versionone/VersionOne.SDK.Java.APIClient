@@ -1,11 +1,10 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.runner.RunWith;
-import org.junit.runners.Suite;
-import org.junit.runners.Suite.SuiteClasses;
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
 
-@RunWith(value=Suite.class)
-@SuiteClasses(value={
+@Suite
+@SelectClasses({
 		DBNullTests.class,
 		DBTests.class,
 		DateTimeTests.class,

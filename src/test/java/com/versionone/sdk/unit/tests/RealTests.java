@@ -1,7 +1,9 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.DB;
 
@@ -10,32 +12,32 @@ public class RealTests {
 	private void ConstructAndTest (DB expected, Object o)
 	{
 		DB.Real b = new DB.Real(o);
-		Assert.assertEquals(expected, b);
+		Assertions.assertEquals(expected, b);
 	}
 
 	private void ConstructAndTest (float expected, DB.Real o)
 	{
-		Assert.assertEquals(expected, o.getFloatValue(), 0);
+		Assertions.assertEquals(expected, o.getFloatValue(), 0);
 	}
 
 	private void ConstructAndTest(DB expected, DB.Real o)
 	{
-		Assert.assertEquals(expected, o.getValue());
+		Assertions.assertEquals(expected, o.getValue());
 	}
 	
 	private void ConstructAndTest(float expected, float o) {
 		DB.Real actual = new DB.Real(o);
-		Assert.assertEquals(expected, actual.getFloatValue(), 0);
+		Assertions.assertEquals(expected, actual.getFloatValue(), 0);
 	}
 	
 	private void ConstructAndTest(float expected, double d) {
 		DB.Real actual = new DB.Real(d);
-		Assert.assertEquals(expected, actual.getFloatValue(), 0);	
+		Assertions.assertEquals(expected, actual.getFloatValue(), 0);	
 	}
 	
 	private void ConstructAndTest(float expected, String s) {
 		DB.Real actual = new DB.Real(s);
-		Assert.assertEquals(expected, actual.getFloatValue(), 0);		
+		Assertions.assertEquals(expected, actual.getFloatValue(), 0);		
 	}
 
 	@Test public void ObjectNull () {ConstructAndTest(DB.Null, (Object)null);}
@@ -51,34 +53,36 @@ public class RealTests {
 
 	@Test public void IsNull ()
 	{
-		Assert.assertTrue("Null", new DB.Real().isNull());
-		Assert.assertFalse("Not Null", new DB.Real(11).isNull());
+		Assertions.assertTrue(new DB.Real().isNull(), "Null");
+		Assertions.assertFalse(new DB.Real(11).isNull(), "Not Null");
 	}
 
 	@Test public void ToInt32 ()
 	{
-		Assert.assertEquals(12, new DB.Real(12).getFloatValue(), 0);
+		Assertions.assertEquals(12, new DB.Real(12).getFloatValue(), 0);
 	}
 
-	@Test(expected=NullPointerException.class) 
+	@Test 
 	public void ToInt32Null ()
 	{
-		@SuppressWarnings("unused")
-		float i = new DB.Real().getFloatValue();
+		assertThrows(NullPointerException.class, () -> {
+			@SuppressWarnings("unused")
+			float i = new DB.Real().getFloatValue();
+		});
 	}
 
 	@Test public void toStringTest ()
 	{
-		Assert.assertEquals("Not Null", "13.0", new DB.Real(13).toString());
-		Assert.assertEquals("Null", "", new DB.Real().toString());
+		Assertions.assertEquals("13.0", new DB.Real(13).toString(), "Not Null");
+		Assertions.assertEquals("", new DB.Real().toString(), "Null");
 	}
 	
 	@Test public void Equality ()
 	{
-		Assert.assertTrue("1 == 1", new DB.Real(1).equals(new DB.Real(1)));
-		Assert.assertFalse("2 == 3", new DB.Real(2).equals(new DB.Real(3)));
-		Assert.assertTrue("Null == Null", new DB.Real().equals(new DB.Real()));
-		Assert.assertFalse("4 == Null", new DB.Real(4).equals(new DB.Real()));
-		Assert.assertFalse("Null == 5", new DB.Real().equals(new DB.Real(5)));
+		Assertions.assertTrue(new DB.Real(1).equals(new DB.Real(1)), "1 == 1");
+		Assertions.assertFalse(new DB.Real(2).equals(new DB.Real(3)), "2 == 3");
+		Assertions.assertTrue(new DB.Real().equals(new DB.Real()), "Null == Null");
+		Assertions.assertFalse(new DB.Real(4).equals(new DB.Real()), "4 == Null");
+		Assertions.assertFalse(new DB.Real().equals(new DB.Real(5)), "Null == 5");
 	}
 }

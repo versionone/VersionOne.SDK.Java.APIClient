@@ -6,8 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.CookiesManager;
 
@@ -34,9 +34,9 @@ public class CookiesManagerTests {
 		cookiesManager.addCookie(getHeaderData());
 		final String expect = "name2=value2";
 		String cookies = cookiesManager.getCookies();
-		Assert.assertEquals(expect, cookies);
+		Assertions.assertEquals(expect, cookies);
 		cookies = cookiesManager.getCookie("name2");
-		Assert.assertEquals("value2", cookies);
+		Assertions.assertEquals("value2", cookies);
 	}
 
 	@Test
@@ -55,9 +55,9 @@ public class CookiesManagerTests {
 		cookiesManager.addCookie(cookieName2, cookieValue2, expireDate2);
 		final String expect = cookieName2 + "=" + cookieValue2;
 		String cookies = cookiesManager.getCookies();
-		Assert.assertEquals(expect, cookies);
+		Assertions.assertEquals(expect, cookies);
 		cookies = cookiesManager.getCookie("name2");
-		Assert.assertEquals("value2", cookies);
+		Assertions.assertEquals("value2", cookies);
 	}
 
 	@Test
@@ -72,10 +72,10 @@ public class CookiesManagerTests {
 				.getCookiesManager("http://localhost/test");
 		cookiesManager.addCookie(name1, value1, expireDate);
 		cookiesManager.addCookie(name2, value2, expireDate);
-		Assert.assertEquals(value1, cookiesManager.getCookie(name1));
-		Assert.assertEquals(value2, cookiesManager.getCookie(name2));
+		Assertions.assertEquals(value1, cookiesManager.getCookie(name1));
+		Assertions.assertEquals(value2, cookiesManager.getCookie(name2));
 		cookiesManager.deleteCookie(name2);
-		Assert.assertEquals(null, cookiesManager.getCookie(name2));
+		Assertions.assertEquals(null, cookiesManager.getCookie(name2));
 	}
 
 	@Test
@@ -85,11 +85,11 @@ public class CookiesManagerTests {
 		String domen3 = "http://www.domen1.com/aaa/vvv/ccc";
 		String domen4 = "http://www.127.0.0.1:8080/aaa/vvv/ccc";
 
-		Assert.assertEquals(CookiesManager.getDomenToken(domen1),
+		Assertions.assertEquals(CookiesManager.getDomenToken(domen1),
 				CookiesManager.getDomenToken(domen2));
-		Assert.assertEquals("domen1.com", CookiesManager
+		Assertions.assertEquals("domen1.com", CookiesManager
 				.getDomenToken(domen3));
-		Assert.assertEquals("127.0.0.1", CookiesManager
+		Assertions.assertEquals("127.0.0.1", CookiesManager
 				.getDomenToken(domen4));
 
 	}

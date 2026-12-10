@@ -1,5 +1,7 @@
 package com.versionone.apiclient.exceptions;
 
+import java.io.Serial;
+
 /**
  * Base class for all VersionOne Java SDK exceptions
  */
@@ -8,6 +10,7 @@ public class V1Exception extends Exception {
 	/**
 	 *
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/**

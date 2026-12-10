@@ -8,7 +8,8 @@ The Java SDK is open source and is licensed under a modified BSD license, which 
 
 ## System Requirements
 
-* Java Development Kit 1.8
+* Java 17 or later to use the SDK
+* JDK 17 or later and Maven 3.6.3 or later to build it
 
 ## Supported IDEs for Development
 
@@ -28,7 +29,15 @@ Alternatively, you can use [Maven](http://maven.apache.org/guides/introduction/i
 </dependency>
 ```
 
-## Vewing the Documentation
+## Building from Source
+
+```
+mvn verify
+```
+
+This compiles the SDK, runs the unit tests, packages the jar, sources, Javadoc and the distribution zip, and fails if the public API is incompatible with the release named by `api.baseline.version` in `pom.xml`. Integration tests (`*IT`) need a live VersionOne instance. The current suite takes it from the environment variables `V1_INSTANCE_URL` (or `V1_URL`) and `V1_ACCESS_TOKEN`, plus `V1_USERNAME` and `V1_PASSWORD` for the username/password test; with no URL in the environment it reads the same names from `EnvFile.properties`. Run it alone with `mvn verify -Dit.test=APIClientIntegrationTestSuiteIT`. The legacy suite reads `src/main/resources/com/versionone/apiclient/APIConfiguration.properties`. Pass `-DskipITs` to leave them out.
+
+## Viewing the Documentation
 Documentation for the Java SDK comes in two forms:
 
 1. [Conceptual with Code Examples](https://community.versionone.com/Developers/Developer-Library/Documentation/Java_SDK): Describes how to create a connection to a VersionOne instance and then use the SDK to query, create, update, and perform operations against VersionOne assets.

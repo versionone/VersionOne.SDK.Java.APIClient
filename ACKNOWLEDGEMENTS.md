@@ -7,8 +7,13 @@
 
 ######Unit test support is provided by the JUnit library, which is open source software.  
 
-- The original software is available from: [http://www.junit.org/](http://www.junit.org/)  
-- This library is available under a Common Public License 1.0: [http://www.junit.org/license](http://www.junit.org/license)  
+- The original software is available from: [https://junit.org/](https://junit.org/)  
+- This library is available under the Eclipse Public License 2.0: [https://github.com/junit-team/junit-framework/blob/main/LICENSE.md](https://github.com/junit-team/junit-framework/blob/main/LICENSE.md)  
+
+######HTTP stubbing for unit tests is provided by WireMock, which is open source software.  
+
+- The original software is available from: [https://wiremock.org/](https://wiremock.org/)  
+- This library is available under an Apache License v2.0: [https://github.com/wiremock/wiremock/blob/master/LICENSE.txt](https://github.com/wiremock/wiremock/blob/master/LICENSE.txt)  
 
 ######HTTP Client support is provided by Apache, which is open source software.
 

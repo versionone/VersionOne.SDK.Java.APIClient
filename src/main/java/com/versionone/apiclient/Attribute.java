@@ -133,7 +133,7 @@ public abstract class Attribute {
 		if (_def.isRequired()
 				|| (_def.isMultiValue() && _def.getAttributeType() == AttributeType.Relation))
 			if (value == DB.Null
-					|| (value instanceof Oid && ((Oid) value).isNull()))
+					|| (value instanceof Oid oid && oid.isNull()))
 				throw new RuntimeException("Value required: "
 						+ getDefinition().getToken());
 	}

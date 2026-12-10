@@ -3,9 +3,9 @@ package com.versionone.sdk.unit.tests;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.Asset;
 import com.versionone.apiclient.RequiredFieldValidator;
@@ -31,7 +31,7 @@ public class RequiredFieldValidatorTests extends ServicesTesterBase {
     private Services services;
     private RequiredFieldValidator validator;
 
-    @Before
+    @BeforeEach
     public void SetUp() {
         services = new Services(getMeta(), getDataConnector());
         validator = new RequiredFieldValidator(getMeta(), services);
@@ -41,35 +41,35 @@ public class RequiredFieldValidatorTests extends ServicesTesterBase {
     public void loadRequiredFieldsTest() throws ConnectionException, APIException, OidException, MetaException {
         Asset asset = new Asset(getAssetType(DefectTypeName));
         IAttributeDefinition defectNameDef = asset.getAssetType().getAttributeDefinition(TitleAttributeName);
-        Assert.assertTrue(validator.isRequired(defectNameDef));
+        Assertions.assertTrue(validator.isRequired(defectNameDef));
 
         IAttributeDefinition defectParentDef = asset.getAssetType().getAttributeDefinition(ParentAttributeName);
-        Assert.assertFalse(validator.isRequired(defectParentDef));
+        Assertions.assertFalse(validator.isRequired(defectParentDef));
     }
 
     @Test
     public void ValidateSingleFieldByNameTest() throws ConnectionException, APIException, OidException, MetaException {
         IAssetType defectType = getAssetType(DefectTypeName);
 
-        Assert.assertTrue(validator.isRequired(defectType, TitleAttributeName));
-        Assert.assertFalse(validator.isRequired(defectType, ParentAttributeName));
+        Assertions.assertTrue(validator.isRequired(defectType, TitleAttributeName));
+        Assertions.assertFalse(validator.isRequired(defectType, ParentAttributeName));
     }
 
     @Test
     public void ValidateSingleFieldByAttributeTest() throws APIException, ConnectionException, OidException {
         Asset asset = new Asset(getAssetType(DefectTypeName));
         IAttributeDefinition defectNameDef = asset.getAssetType().getAttributeDefinition(TitleAttributeName);
-        Assert.assertFalse(validator.validate(asset, defectNameDef));
+        Assertions.assertFalse(validator.validate(asset, defectNameDef));
 
         asset.loadAttributeValue(defectNameDef, "Valid defect name");
-        Assert.assertTrue(validator.validate(asset, defectNameDef));
+        Assertions.assertTrue(validator.validate(asset, defectNameDef));
     }
 
     @Test
     public void ValidateAssetFailureNotLoadedRequiredAttributeTest() throws APIException, ConnectionException, OidException {
         Asset asset = new Asset(getAssetType(DefectTypeName));
         List<IAttributeDefinition> invalidAttributes = validator.validate(asset);
-        Assert.assertEquals(1, invalidAttributes.size());
+        Assertions.assertEquals(1, invalidAttributes.size());
     }
 
     @Test
@@ -77,12 +77,12 @@ public class RequiredFieldValidatorTests extends ServicesTesterBase {
         Asset asset = getDefectWithLoadedName("");
 
         List<IAttributeDefinition> invalidAttributes = validator.validate(asset);
-        Assert.assertEquals(1, invalidAttributes.size());
+        Assertions.assertEquals(1, invalidAttributes.size());
 
         asset = getDefectWithLoadedName(null);
 
         invalidAttributes = validator.validate(asset);
-        Assert.assertEquals(1, invalidAttributes.size());
+        Assertions.assertEquals(1, invalidAttributes.size());
     }
 
     @Test
@@ -90,7 +90,7 @@ public class RequiredFieldValidatorTests extends ServicesTesterBase {
         Asset asset = getDefectWithLoadedName("Valid Defect name");
 
         List<IAttributeDefinition> invalidAttributes = validator.validate(asset);
-        Assert.assertEquals(0, invalidAttributes.size());
+        Assertions.assertEquals(0, invalidAttributes.size());
     }
 
     @Test
@@ -104,15 +104,15 @@ public class RequiredFieldValidatorTests extends ServicesTesterBase {
         Map<Asset, List<IAttributeDefinition>> results = validator.validate(assetsToValidate);
 
 
-        Assert.assertEquals(3, results.size());
-        Assert.assertEquals(0, results.get(assetsToValidate[0]).size());
-        Assert.assertEquals(1, results.get(assetsToValidate[1]).size());
-        Assert.assertEquals(0, results.get(assetsToValidate[2]).size());
+        Assertions.assertEquals(3, results.size());
+        Assertions.assertEquals(0, results.get(assetsToValidate[0]).size());
+        Assertions.assertEquals(1, results.get(assetsToValidate[1]).size());
+        Assertions.assertEquals(0, results.get(assetsToValidate[2]).size());
 
         Asset invalidAsset = assetsToValidate[1];
         List<IAttributeDefinition> secondAssetResults = results.get(invalidAsset);
         IAttributeDefinition defectNameDef = invalidAsset.getAssetType().getAttributeDefinition(TitleAttributeName);
-        Assert.assertTrue(secondAssetResults.contains(defectNameDef));
+        Assertions.assertTrue(secondAssetResults.contains(defectNameDef));
     }
 
     @Test
@@ -125,10 +125,10 @@ public class RequiredFieldValidatorTests extends ServicesTesterBase {
 
         Map<Asset, List<IAttributeDefinition>> results = validator.validate(assetsToValidate);
 
-        Assert.assertEquals(3, results.size());
-        Assert.assertEquals(0, results.get(assetsToValidate[0]).size());
-        Assert.assertEquals(0, results.get(assetsToValidate[1]).size());
-        Assert.assertEquals(0, results.get(assetsToValidate[2]).size());
+        Assertions.assertEquals(3, results.size());
+        Assertions.assertEquals(0, results.get(assetsToValidate[0]).size());
+        Assertions.assertEquals(0, results.get(assetsToValidate[1]).size());
+        Assertions.assertEquals(0, results.get(assetsToValidate[2]).size());
     }
 
     private Asset getDefectWithLoadedName(String name) throws APIException {

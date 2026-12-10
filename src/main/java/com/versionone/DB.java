@@ -92,8 +92,7 @@ public abstract class DB {
 				return true;
             }
 
-			if (obj instanceof DB) {
-				DB other = (DB) obj;
+			if (obj instanceof DB other) {
 				return (null == other.getValue()) && other.isNull();
 			}
 
@@ -158,14 +157,13 @@ public abstract class DB {
 		 */
 		public Int(Object value) {
 			if ((value != null) && !(value instanceof NullObject)) {
-				if (value instanceof String) {
-					String s = (String) value;
+				if (value instanceof String s) {
 
 					if (!(s == null || s.length() == 0)) {
 						setValue(Integer.valueOf(s));
 					}
-				} else if (value instanceof Number) {
-					setValue(((Number) value).intValue());
+				} else if (value instanceof Number number) {
+					setValue(number.intValue());
 				}
 			}
 		}
@@ -197,8 +195,7 @@ public abstract class DB {
 			if ((null == obj) || (obj instanceof NullObject)) {
 				return this.isNull();
 			}
-			if (obj instanceof Int) {
-				Int other = (Int) obj;
+			if (obj instanceof Int other) {
 
                 if (other.isNull()) {
 					return this.isNull();
@@ -207,11 +204,10 @@ public abstract class DB {
                 return !isNull() && other.value.equals(value);
 			}
 
-			if (obj instanceof Integer) {
+			if (obj instanceof Integer other) {
 				if (isNull()) {
 					return false;
                 } else {
-					Integer other = (Integer) obj;
 					return this.value.equals(other);
 				}
 			}
@@ -290,8 +286,7 @@ public abstract class DB {
 		 */
 		public Bit(Object value) {
 			if ((value != null) && !(value instanceof NullObject)) {
-				if (value instanceof String) {
-					String s = (String) value;
+				if (value instanceof String s) {
 
 					if (s != null && s.length() != 0) {
 						if (s == "0" || s.toLowerCase(Locale.getDefault()) == "false") {
@@ -302,8 +297,8 @@ public abstract class DB {
 							setValue(Boolean.parseBoolean(s));
 						}
 					}
-				} else if (value instanceof Boolean) {
-					setValue(((Boolean) value).booleanValue());
+				} else if (value instanceof Boolean boolean1) {
+					setValue(boolean1.booleanValue());
 				}
 			}
 		}
@@ -347,8 +342,7 @@ public abstract class DB {
 				return this.isNull();
 			}
 
-			if (obj instanceof Bit) {
-				Bit other = (Bit) obj;
+			if (obj instanceof Bit other) {
 
 				if (other.isNull()) {
 					return this.isNull();
@@ -357,11 +351,10 @@ public abstract class DB {
 				return !isNull() && other.value.equals(value);
 			}
 
-			if (obj instanceof Boolean) {
+			if (obj instanceof Boolean other) {
 				if (isNull()) {
 					return false;
                 } else {
-					Boolean other = (Boolean) obj;
 					return this.value.equals(other);
 				}
 			}
@@ -425,8 +418,7 @@ public abstract class DB {
 				return this.isNull();
 			}
 
-			if (obj instanceof Str) {
-				Str other = (Str) obj;
+			if (obj instanceof Str other) {
 
                 if (other.isNull()) {
 					return this.isNull();
@@ -435,11 +427,10 @@ public abstract class DB {
                 return !isNull() && other.value.equals(value);
 			}
 
-			if (obj instanceof String) {
+			if (obj instanceof String other) {
 				if (isNull()) {
 					return false;
                 } else {
-					String other = (String) obj;
 					return this.value.equals(other);
 				}
 			}
@@ -488,8 +479,7 @@ public abstract class DB {
 		 */
 		public DateTime(Object value) {
 			if ((value != null) && (!(value instanceof NullObject))) {
-				if (value instanceof String) {
-					String strValue = (String) value;
+				if (value instanceof String strValue) {
 
 					if (!strValue.equals("")) {
 						final SimpleDateFormat format;
@@ -506,10 +496,9 @@ public abstract class DB {
 							throw new RuntimeException("Cannot Parse Value", e);
 						}
 					}
-				} else if (value instanceof Date) {
-					setDate((Date) value);
-				} else if (value instanceof DateTime) {
-					DateTime other = (DateTime) value;
+				} else if (value instanceof Date date) {
+					setDate(date);
+				} else if (value instanceof DateTime other) {
 
 					if (!other.isNull()) {
 						setDate(other.getValue());
@@ -537,8 +526,7 @@ public abstract class DB {
 				return this.isNull();
 			}
 
-			if (obj instanceof DateTime) {
-				DateTime other = (DateTime) obj;
+			if (obj instanceof DateTime other) {
 
                 if (this.isNull()) {
 					return other.isNull();
@@ -745,13 +733,12 @@ public abstract class DB {
 		 */
 		public Real(Object value) {
 			if ((value != null) && (!(value instanceof NullObject))) {
-				if (value instanceof String) {
-					String strValue = (String) value;
+				if (value instanceof String strValue) {
 					if (0 != strValue.length()) {
-						setValue(Float.parseFloat((String) value));
+						setValue(Float.parseFloat(strValue));
 					}
-				} else if (value instanceof Number) {
-					setValue(((Number) value).floatValue());
+				} else if (value instanceof Number number) {
+					setValue(number.floatValue());
 				} else
 					throw new RuntimeException(UnknownConversionMessage(value));
 			}
@@ -784,8 +771,7 @@ public abstract class DB {
 			if ((obj == null) || (obj instanceof NullObject)) {
 				return this.isNull();
 			}
-			if (obj instanceof Real) {
-				Real other = (Real) obj;
+			if (obj instanceof Real other) {
 				if (other.isNull()) {
 					return this.isNull();
 				}
@@ -800,7 +786,7 @@ public abstract class DB {
 		}
 
 		private void setValue(double value) {
-			_value = new Double(value);
+			_value = Double.valueOf(value);
 			setNotNull(true);
 		}
 	}
@@ -828,13 +814,12 @@ public abstract class DB {
 		 */
 		public BigInt(Object value) {
 			if ((value != null) && !(value instanceof NullObject)) {
-				if (value instanceof String) {
-					String s = (String) value;
+				if (value instanceof String s) {
 					if (s.length() != 0) {
 						setValue(Long.parseLong(s));
 					}
-				} else if (value instanceof Number) {
-					setValue(((Number) value).longValue());
+				} else if (value instanceof Number number) {
+					setValue(number.longValue());
 				} else
 					throw new RuntimeException(UnknownConversionMessage(value));
 			}
@@ -855,24 +840,23 @@ public abstract class DB {
 			if( (obj == null) || (obj instanceof NullObject) ){
 				return this.isNull();
 			}
-			if (obj instanceof BigInt) {
-				BigInt other = (BigInt) obj;
+			if (obj instanceof BigInt other) {
 				if (other.isNull()) {
 					return this.isNull();
 				}
 				return !isNull() && other._value.equals(_value);
 			}
-			if (obj instanceof Long) {
+			if (obj instanceof Long long1) {
 				if(isNull())
 					return false;
-				return _value.equals((Long)obj);
+				return _value.equals(long1);
 			}
 
 			return false;
 		}
 
 		private void setValue(long value) {
-			_value = new Long(value);
+			_value = Long.valueOf(value);
 			setNotNull(true);
 		}
 	}

@@ -1,7 +1,7 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.exceptions.MetaException;
 import com.versionone.apiclient.exceptions.V1Exception;
@@ -23,20 +23,20 @@ public class AssetTypeTests extends MetaTestBase {
 	@Test public void Story() throws V1Exception
 	{
 		IAssetType story = getMeta().getAssetType("Story");
-		Assert.assertEquals("Story",story.getToken());
-		Assert.assertEquals("AssetType'Story",story.getDisplayName());
-		Assert.assertEquals("PrimaryWorkitem",story.getBase().getToken());
-		Assert.assertEquals("Story.Order",story.getDefaultOrderBy().getToken());
+		Assertions.assertEquals("Story",story.getToken());
+		Assertions.assertEquals("AssetType'Story",story.getDisplayName());
+		Assertions.assertEquals("PrimaryWorkitem",story.getBase().getToken());
+		Assertions.assertEquals("Story.Order",story.getDefaultOrderBy().getToken());
 	}
 	
 	@Test public void FailLookupAttribute() throws V1Exception
 	{
 		try {
 			getStoryType().getAttributeDefinition("Blah");
-			Assert.fail();
+			Assertions.fail();
 		}
 		catch(MetaException e) {
-			Assert.assertEquals("Unknown AttributeDefinition: Story.Blah", e.getMessage());
+			Assertions.assertEquals("Unknown AttributeDefinition: Story.Blah", e.getMessage());
 		}
 	}
 	
@@ -53,10 +53,10 @@ public class AssetTypeTests extends MetaTestBase {
 	@Test public void BaseAsset() throws V1Exception
 	{
 		IAssetType baseasset = getMeta().getAssetType("BaseAsset");
-		Assert.assertEquals("BaseAsset",baseasset.getToken());
-		Assert.assertEquals("AssetType'BaseAsset",baseasset.getDisplayName());			
-		Assert.assertNull(baseasset.getBase());
-		Assert.assertEquals("BaseAsset.Name", baseasset.getDefaultOrderBy().getToken());
+		Assertions.assertEquals("BaseAsset",baseasset.getToken());
+		Assertions.assertEquals("AssetType'BaseAsset",baseasset.getDisplayName());			
+		Assertions.assertNull(baseasset.getBase());
+		Assertions.assertEquals("BaseAsset.Name", baseasset.getDefaultOrderBy().getToken());
 	}
 	
 	@Test public void InvalidAssetType()
@@ -65,43 +65,43 @@ public class AssetTypeTests extends MetaTestBase {
 			getMeta().getAssetType("Blah");
 		}
 		catch(MetaException e) {
-			Assert.assertEquals("Unknown AssetType: Blah", e.getMessage());
+			Assertions.assertEquals("Unknown AssetType: Blah", e.getMessage());
 		}
 	}
 
 	@Test public void ClassIsSelf() throws V1Exception
 	{
-		Assert.assertTrue(getListType().isA(getListType()));
+		Assertions.assertTrue(getListType().isA(getListType()));
 	}
 
 	@Test public void TypeIsSelf() throws V1Exception
 	{
-		Assert.assertTrue(getStateType().isA(getStateType()));
+		Assertions.assertTrue(getStateType().isA(getStateType()));
 	}
 
 	@Test public void TypeIsClass() throws V1Exception
 	{
-		Assert.assertTrue(getStoryType().isA(getWorkitemType()));
+		Assertions.assertTrue(getStoryType().isA(getWorkitemType()));
 	}
 
 	@Test public void ClassIsNotType() throws V1Exception
 	{
-		Assert.assertFalse(getWorkitemType().isA(getStoryType()));
+		Assertions.assertFalse(getWorkitemType().isA(getStoryType()));
 	}
 
 	@Test public void TypeIsNotPeerType() throws V1Exception
 	{
-		Assert.assertFalse(getStoryType().isA(getTaskType()));
+		Assertions.assertFalse(getStoryType().isA(getTaskType()));
 	}
 
 	@Test public void TypeIsNotClass() throws V1Exception
 	{
-		Assert.assertFalse(getStateType().isA(getWorkitemType()));
+		Assertions.assertFalse(getStateType().isA(getWorkitemType()));
 	}
 
 	@Test public void TypeIsNotType() throws V1Exception
 	{
-		Assert.assertFalse(getStateType().isA(getStoryType()));
+		Assertions.assertFalse(getStateType().isA(getStoryType()));
 	}		
 
 }

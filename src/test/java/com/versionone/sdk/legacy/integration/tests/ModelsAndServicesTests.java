@@ -1,11 +1,11 @@
 package com.versionone.sdk.legacy.integration.tests;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import java.net.URISyntaxException;
 
-import junit.framework.Assert;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.Connectors;
 import com.versionone.apiclient.ModelsAndServices;
@@ -17,7 +17,7 @@ public class ModelsAndServicesTests {
     private IModelsAndServices _defaultTarget;
     private IModelsAndServices _nonDefaultTarget;
 
-    @Before
+    @BeforeEach
     public void setup() throws Exception {
         _defaultTarget = new ModelsAndServices();
         IConnectors connectors = new Connectors();
@@ -26,32 +26,32 @@ public class ModelsAndServicesTests {
 
     @Test
     public void testGetServices(){
-        Assert.assertNotNull(_defaultTarget.getServices());
-        Assert.assertNotNull(_nonDefaultTarget.getServices());
+        assertNotNull(_defaultTarget.getServices());
+        assertNotNull(_nonDefaultTarget.getServices());
     }
 
     @Test
     public void testGetServicesWithProxy() throws URISyntaxException {
-        Assert.assertNotNull(_defaultTarget.getServicesWithProxy());
-        Assert.assertNotNull(_nonDefaultTarget.getServicesWithProxy());
+        assertNotNull(_defaultTarget.getServicesWithProxy());
+        assertNotNull(_nonDefaultTarget.getServicesWithProxy());
     }
 
     @Test
     public void testGetMetaModel(){
-        Assert.assertNotNull(_defaultTarget.getMetaModel());
-        Assert.assertNotNull(_nonDefaultTarget.getMetaModel());
+        assertNotNull(_defaultTarget.getMetaModel());
+        assertNotNull(_nonDefaultTarget.getMetaModel());
     }
 
     @Test
     public void testGetMetaModelWithProxy() throws URISyntaxException {
-        Assert.assertNotNull(_defaultTarget.getMetaModelWithProxy());
-        Assert.assertNotNull(_nonDefaultTarget.getMetaModelWithProxy());
+        assertNotNull(_defaultTarget.getMetaModelWithProxy());
+        assertNotNull(_nonDefaultTarget.getMetaModelWithProxy());
     }
 
     @Test
     public void testGetV1Configuration() {
-        Assert.assertNotNull(_defaultTarget.getV1Configuration());
-        Assert.assertNotNull(_nonDefaultTarget.getV1Configuration());
+        assertNotNull(_defaultTarget.getV1Configuration());
+        assertNotNull(_nonDefaultTarget.getV1Configuration());
     }
 
 

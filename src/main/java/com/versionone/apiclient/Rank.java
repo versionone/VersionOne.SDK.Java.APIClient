@@ -34,16 +34,13 @@ public class Rank extends Number implements Comparable<Rank> {
      * @param o object to get Rank for
      */
     public Rank(Object o) {
-        if (o instanceof Rank) {
-            Rank other = (Rank) o;
+        if (o instanceof Rank other) {
             _rankNumber = other._rankNumber;
             _offset = other._offset;
         } else if (o == DB.Null || o == null) {
             _rankNumber = Integer.MAX_VALUE;
             _offset = 0;
-        } else if (o instanceof String) {
-
-            String s = (String) o;
+        } else if (o instanceof String s) {
             if (s.endsWith("+")) {
                 _rankNumber = Integer.parseInt(s.substring(0, s.length() - 1));
                 _offset = 1;
@@ -54,8 +51,8 @@ public class Rank extends Number implements Comparable<Rank> {
                 _rankNumber = Integer.parseInt(s);
                 _offset = 0;
             }
-        } else if (o instanceof Number) {
-            _rankNumber = ((Number) o).intValue();
+        } else if (o instanceof Number number) {
+            _rankNumber = number.intValue();
             _offset = 0;
         } else {
             _rankNumber = 0;
@@ -159,7 +156,7 @@ public class Rank extends Number implements Comparable<Rank> {
     @Override
     public boolean equals(Object obj) throws IllegalArgumentException {
         try {
-            return (obj instanceof Rank) && compareTo((Rank) obj) == 0;
+            return (obj instanceof Rank r) && compareTo(r) == 0;
         } catch (IllegalArgumentException e) {
             return false;
         }

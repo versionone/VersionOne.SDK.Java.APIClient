@@ -1,5 +1,6 @@
 package com.versionone.apiclient;
 
+import java.io.Serial;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -21,6 +22,7 @@ import com.versionone.apiclient.interfaces.ICookiesManager;
  */
 public class CookiesManager extends HashMap<String, CookieData> implements ICookiesManager {
 
+	@Serial
 	private static final long serialVersionUID = -5115415390702250886L;
 	private static final String SET_COOKIE_PARAM = "Set-Cookie";
 	private static final String COOKIE_PARAM = "Cookie";

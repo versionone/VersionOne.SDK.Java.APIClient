@@ -1,12 +1,13 @@
 package com.versionone.sdk.integration.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.net.MalformedURLException;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.Oid;
 import com.versionone.apiclient.Services;
@@ -25,7 +26,7 @@ public class Connector {
 	private static String _instanceUrlNTLM;
 	private static Oid _projectId;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.out.println("Running connector integration tests...");
 		_instanceUrl = APIClientIntegrationTestSuiteIT.get_instanceUrl();
@@ -35,8 +36,9 @@ public class Connector {
 		_projectId = APIClientIntegrationTestSuiteIT.get_projectId();
 	}
 	
-	@Test()
+	@Test
 	public void ConnectorWithUsernameAndPassword() throws MalformedURLException, V1Exception {
+			Assumptions.assumeTrue(_username != null && _password != null, "V1_USERNAME and V1_PASSWORD not set");
 
 			V1Connector connector = V1Connector.withInstanceUrl(_instanceUrl)
 					.withUserAgentHeader("JavaSDKIntegrationTests", "1.0")
@@ -54,6 +56,7 @@ public class Connector {
 			V1Connector connector = V1Connector.withInstanceUrl(_instanceUrl)
 					.withUserAgentHeader("JavaSDKIntegrationTests", "1.0")
 					.withAccessToken(_accessToken)
+					.withHttpClient(APIClientIntegrationTestSuiteIT.httpClient())
 					.build();
 			
 			IServices services = new Services(connector);
@@ -66,11 +69,13 @@ public class Connector {
 		V1Connector connector = V1Connector.withInstanceUrl(_instanceUrl)
 				.withUserAgentHeader("JavaSDKIntegrationTests", "1.0")
 				.withAccessToken(_accessToken)
+					.withHttpClient(APIClientIntegrationTestSuiteIT.httpClient())
 				.build();
 
 		V1Connector badCredentialsConnector = V1Connector.withInstanceUrl(_instanceUrl)
 				.withUserAgentHeader("JavaSDKIntegrationTests", "1.0")
 				.withAccessToken("invalidAccessToken")
+				.withHttpClient(APIClientIntegrationTestSuiteIT.httpClient())
 				.build();
 
 		IServices services = new Services(connector);

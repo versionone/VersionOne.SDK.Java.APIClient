@@ -1,7 +1,7 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.MimeType;
 
@@ -12,7 +12,7 @@ public class MimeTypeTests {
     }
 
     private static void TestFilename(String filename, String expectedMimeType) {
-        Assert.assertEquals(expectedMimeType, MimeType.resolve(filename));
+        Assertions.assertEquals(expectedMimeType, MimeType.resolve(filename));
     }
 
     @Test

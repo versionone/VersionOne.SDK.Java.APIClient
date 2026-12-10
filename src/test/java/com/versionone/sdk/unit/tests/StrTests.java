@@ -1,7 +1,7 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.DB;
 
@@ -10,21 +10,21 @@ public class StrTests {
 	private void ConstructAndTest (DB expected, Object o)
 	{
 		DB.Str b = new DB.Str(o);
-		Assert.assertEquals(expected, b);
+		Assertions.assertEquals(expected, b);
 	}
 
 	private void ConstructAndTest (DB expected, DB.Str o)
 	{
-		Assert.assertEquals(expected, o);
+		Assertions.assertEquals(expected, o);
 	}
 
 	private void ConstructAndTest(String expected, DB.Str str) {
-		Assert.assertEquals(expected, str.toString());
+		Assertions.assertEquals(expected, str.toString());
 	}
 
 	private void ConstructAndTest(String expected, String s) {
 		DB.Str actual = new DB.Str(s);
-		Assert.assertEquals(expected, actual.toString());
+		Assertions.assertEquals(expected, actual.toString());
 	}
 	
 	@Test public void ObjectNull () {ConstructAndTest(DB.Null, null);}
@@ -38,14 +38,14 @@ public class StrTests {
 
 	@Test public void IsNull ()
 	{
-		Assert.assertTrue("Null", new DB.Str().isNull());
-		Assert.assertFalse("Not Null", new DB.Str("ddd").isNull());
+		Assertions.assertTrue(new DB.Str().isNull(), "Null");
+		Assertions.assertFalse(new DB.Str("ddd").isNull(), "Not Null");
 	}
 
 	@Test public void ToStringTest ()
 	{
-		Assert.assertEquals("Not Null", "eee", new DB.Str("eee").toString());
-		Assert.assertEquals("Null", "", new DB.Str().toString());
+		Assertions.assertEquals("eee", new DB.Str("eee").toString(), "Not Null");
+		Assertions.assertEquals("", new DB.Str().toString(), "Null");
 	}
 
 //	@Test public void ImplicitFromDBNull ()
@@ -90,11 +90,11 @@ public class StrTests {
 
 	@Test public void Equality ()
 	{
-		Assert.assertTrue("1 == 1", new DB.Str("1").equals(new DB.Str("1")));
-		Assert.assertFalse("2 == 3", new DB.Str("2").equals(new DB.Str("3")));
-		Assert.assertTrue("Null == Null", new DB.Str().equals(new DB.Str()));
-		Assert.assertFalse("4 == Null", new DB.Str("4").equals(new DB.Str()));
-		Assert.assertFalse("Null == 5", new DB.Str().equals(new DB.Str("5")));
+		Assertions.assertTrue(new DB.Str("1").equals(new DB.Str("1")), "1 == 1");
+		Assertions.assertFalse(new DB.Str("2").equals(new DB.Str("3")), "2 == 3");
+		Assertions.assertTrue(new DB.Str().equals(new DB.Str()), "Null == Null");
+		Assertions.assertFalse(new DB.Str("4").equals(new DB.Str()), "4 == Null");
+		Assertions.assertFalse(new DB.Str().equals(new DB.Str("5")), "Null == 5");
 	}
 
 //	@Test public void Inequality ()
@@ -108,10 +108,10 @@ public class StrTests {
 
 	@Test public void Trims ()
 	{
-		Assert.assertEquals("Leading", new DB.Str("xyz"), new DB.Str("   xyz"));
-		Assert.assertEquals("Trailing", new DB.Str("xyz"), new DB.Str("xyz   "));
-		Assert.assertEquals("Leading and Trailing", new DB.Str("xyz"), new DB.Str("   xyz   "));
-		Assert.assertEquals("All Blank", new DB.Str(), new DB.Str("    "));
+		Assertions.assertEquals(new DB.Str("xyz"), new DB.Str("   xyz"), "Leading");
+		Assertions.assertEquals(new DB.Str("xyz"), new DB.Str("xyz   "), "Trailing");
+		Assertions.assertEquals(new DB.Str("xyz"), new DB.Str("   xyz   "), "Leading and Trailing");
+		Assertions.assertEquals(new DB.Str(), new DB.Str("    "), "All Blank");
 	}
 
 }

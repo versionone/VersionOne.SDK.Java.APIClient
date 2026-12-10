@@ -1,13 +1,13 @@
 package com.versionone.sdk.integration.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.IOException;
 
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.Oid;
 import com.versionone.apiclient.Asset;
@@ -24,7 +24,7 @@ public class AttachmentsAndImages {
 	private static String _accessToken;
 	private static Oid _projectId;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.out.println("Running attachments integration tests...");
 		_services = APIClientIntegrationTestSuiteIT.get_services();
@@ -36,10 +36,10 @@ public class AttachmentsAndImages {
 	
 	 
 	@Test
-	@Ignore
+	@Disabled
 	public void CreateStoryWithAttachmentTest() throws V1Exception, IOException {
 		String file = "com/versionone/apiclient/versionone.png";
-		assertNotNull("Test file missing", Thread.currentThread().getContextClassLoader().getResource(file));
+		assertNotNull(Thread.currentThread().getContextClassLoader().getResource(file), "Test file missing");
 		
 		IAssetType storyType = _services.getMeta().getAssetType("Story");
 		Asset newStory = _services.createNew(storyType, _projectId);

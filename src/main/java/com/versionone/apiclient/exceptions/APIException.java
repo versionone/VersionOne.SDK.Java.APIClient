@@ -1,11 +1,14 @@
 package com.versionone.apiclient.exceptions;
 
+import java.io.Serial;
+
 
 /**
  * Represents a generic API exception
  */
 public class APIException extends V1Exception {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/**

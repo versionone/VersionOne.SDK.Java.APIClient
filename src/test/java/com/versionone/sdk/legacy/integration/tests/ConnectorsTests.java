@@ -1,11 +1,12 @@
 package com.versionone.sdk.legacy.integration.tests;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import java.net.URISyntaxException;
 
-import junit.framework.Assert;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.apiclient.Connectors;
 import com.versionone.apiclient.V1APIConnector;
@@ -18,7 +19,7 @@ public class ConnectorsTests {
     private IConnectors _defaultTarget;
     private IConnectors _nonDefaultTarget;
 
-    @Before
+    @BeforeEach
     public void SetUp() throws Exception {
         _defaultTarget = new Connectors();
 
@@ -69,34 +70,36 @@ public class ConnectorsTests {
     @Test
     public void GetDataConnectorTest(){
         V1APIConnector connector = _defaultTarget.getDataConnector();
-        Assert.assertNotNull(connector);
+        assertNotNull(connector);
         connector = _nonDefaultTarget.getDataConnector();
-        Assert.assertNotNull(connector);
+        assertNotNull(connector);
     }
 
     @Test
     public void GetMetaConnectorTest(){
         V1APIConnector connector = _defaultTarget.getMetaConnector();
-        Assert.assertNotNull(connector);
+        assertNotNull(connector);
         connector = _nonDefaultTarget.getMetaConnector();
-        Assert.assertNotNull(connector);
+        assertNotNull(connector);
     }
 
     @Test
     public void GetConfigConnectorTest() throws URISyntaxException {
         V1APIConnector connector = _defaultTarget.getConfigConnector();
-        Assert.assertNotNull(connector);
+        assertNotNull(connector);
         connector = _nonDefaultTarget.getConfigConnector();
-        Assert.assertNotNull(connector);
+        assertNotNull(connector);
         connector = _defaultTarget.getConfigConnectorWithProxy();
-        Assert.assertNotNull(connector);
+        assertNotNull(connector);
     }
 
     @SuppressWarnings("unused")
-	@Test(expected = IllegalArgumentException.class)
+	@Test
     public void InvalidArgumentExceptionTest() throws Exception {
-        IConnectors connectors = new Connectors(null, null);
-    }
+		assertThrows(IllegalArgumentException.class, () -> {
+			IConnectors connectors = new Connectors(null, null);
+		});
+	}
 
 
 

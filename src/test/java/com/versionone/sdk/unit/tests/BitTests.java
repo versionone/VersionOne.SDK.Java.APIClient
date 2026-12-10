@@ -1,7 +1,9 @@
 package com.versionone.sdk.unit.tests;
 
-import org.junit.Assert;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.DB;
 import com.versionone.DB.Bit;
@@ -11,21 +13,21 @@ public class BitTests {
 	
 	private void ConstructAndTest (DB expected, Object o) {
 		DB.Bit b = new DB.Bit(o);
-		Assert.assertEquals(expected, b);
+		Assertions.assertEquals(expected, b);
 	}
 	
 	private void ConstructAndTest(boolean expected, Bit bit) {
-		Assert.assertEquals(expected, bit.booleanValue());	
+		Assertions.assertEquals(expected, bit.booleanValue());	
 	}
 
 	private void ConstructAndTest(boolean expected, int o) {
 		DB.Bit b = new DB.Bit(o);
-		Assert.assertEquals(expected, b.booleanValue());
+		Assertions.assertEquals(expected, b.booleanValue());
 	}
 
 	private void ConstructAndTest(boolean expected, Object o) {
 		DB.Bit b = new DB.Bit(o);
-		Assert.assertEquals(expected, b.booleanValue());
+		Assertions.assertEquals(expected, b.booleanValue());
 	}
 	
 	@Test public void ObjectNull () {ConstructAndTest(DB.Null, null);}
@@ -47,35 +49,37 @@ public class BitTests {
 
 	@Test public void IsNull ()
 	{
-		Assert.assertTrue("Null", new DB.Bit().isNull());
-		Assert.assertFalse("False Not Null", new DB.Bit(false).isNull());
-		Assert.assertFalse("True Not Null", new DB.Bit(true).isNull());
+		Assertions.assertTrue(new DB.Bit().isNull(), "Null");
+		Assertions.assertFalse(new DB.Bit(false).isNull(), "False Not Null");
+		Assertions.assertFalse(new DB.Bit(true).isNull(), "True Not Null");
 	}
 
 	@Test public void ToBoolean ()
 	{
-		Assert.assertEquals(true, new DB.Bit(true).booleanValue());
+		Assertions.assertEquals(true, new DB.Bit(true).booleanValue());
 	}
 	
-	@Test(expected=NullPointerException.class)
+	@Test
 	public void ToBooleanNull ()
 	{
-		@SuppressWarnings("unused")
-		boolean b = new DB.Bit().booleanValue();
+		assertThrows(NullPointerException.class, () -> {
+			@SuppressWarnings("unused")
+			boolean b = new DB.Bit().booleanValue();
+		});
 	}
 
 	@Test public void ToStringTest ()
 	{
-		Assert.assertEquals("True", "true", new DB.Bit(true).toString());
-		Assert.assertEquals("False", "false", new DB.Bit(false).toString());
-		Assert.assertEquals("Null", "", new DB.Bit().toString());
+		Assertions.assertEquals("true", new DB.Bit(true).toString(), "True");
+		Assertions.assertEquals("false", new DB.Bit(false).toString(), "False");
+		Assertions.assertEquals("", new DB.Bit().toString(), "Null");
 	}
 
 	@Test public void ImplicitFromDBNull ()
 	{
 		DB.Bit a = new DB.Bit();
 		DB b = DB.Null;
-		Assert.assertEquals(a, b);
+		Assertions.assertEquals(a, b);
 	}
 
 //	@Test public void ImplicitFromBoolean ()
@@ -138,14 +142,14 @@ public class BitTests {
 
 	@Test public void Equality ()
 	{
-		Assert.assertTrue("true == true", new DB.Bit(true).equals(new DB.Bit(true)));
-		Assert.assertFalse("true == false", new DB.Bit(true).equals(new DB.Bit(false)));
-		Assert.assertTrue("Null == Null", new DB.Bit().equals(new DB.Bit()));
-		Assert.assertFalse("true == Null", new DB.Bit(true).equals(new DB.Bit()));
-		Assert.assertFalse("Null == false", new DB.Bit().equals(new DB.Bit(false)));
-		Assert.assertTrue(new DB.Bit(true).equals(true));
-		Assert.assertTrue(new DB.Bit(false).equals(false));
-		Assert.assertTrue(new DB.Bit().equals(null));
+		Assertions.assertTrue(new DB.Bit(true).equals(new DB.Bit(true)), "true == true");
+		Assertions.assertFalse(new DB.Bit(true).equals(new DB.Bit(false)), "true == false");
+		Assertions.assertTrue(new DB.Bit().equals(new DB.Bit()), "Null == Null");
+		Assertions.assertFalse(new DB.Bit(true).equals(new DB.Bit()), "true == Null");
+		Assertions.assertFalse(new DB.Bit().equals(new DB.Bit(false)), "Null == false");
+		Assertions.assertTrue(new DB.Bit(true).equals(true));
+		Assertions.assertTrue(new DB.Bit(false).equals(false));
+		Assertions.assertTrue(new DB.Bit().equals(null));
 	}
 
 //	@Test public void Inequality ()

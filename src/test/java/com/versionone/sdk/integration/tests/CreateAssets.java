@@ -1,11 +1,13 @@
 package com.versionone.sdk.integration.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.apache.commons.lang3.time.DateUtils;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import com.versionone.DB.DateTime;
 import com.versionone.Oid;
@@ -24,7 +26,7 @@ public class CreateAssets {
 	private static IServices _services;
 	private static Oid _projectId;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.out.println("Running create assets integration tests...");
 		_services = APIClientIntegrationTestSuiteIT.get_services();
@@ -281,7 +283,7 @@ public class CreateAssets {
         assertNotNull(story);
         Object actuals[] = story.getAttribute(taggedWithAttribute).getValues();
         assertEquals(3, actuals.length);
-        assertEquals(tags, actuals);
+        assertArrayEquals(tags, actuals);
     }
 
 	@Test
@@ -376,10 +378,12 @@ public class CreateAssets {
 		assertNotNull(newIssue.getOid());
 	}
 
-	@Test(expected = MetaException.class)
+	@Test
 	public void createUnknownSingleAsset() {
-		@SuppressWarnings("unused")
-		IAssetType unknownAsset = _services.getMeta().getAssetType("Unknown");
+		assertThrows(MetaException.class, () -> {
+			@SuppressWarnings("unused")
+			IAssetType unknownAsset = _services.getMeta().getAssetType("Unknown");
+		});
 	}
 
 }
